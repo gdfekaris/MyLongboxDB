@@ -79,6 +79,16 @@
   </supports>
 
   <releases>
+    <release version="0.1.11" date="2026-11-30">
+      <description>
+        <p>Security updates to two libraries the app is built with.</p>
+        <ul>
+          <li>The built-in SQLite database engine is now 3.54.1, which fixes a flaw in reading a crafted file placed beside a collection</li>
+          <li>The library that reads and writes full exports is updated to its fixed release</li>
+          <li>Collections are not upgraded, so they still open in 0.1.10</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.10" date="2026-10-28">
       <description>
         <p>Each copy keeps its own edition.</p>
