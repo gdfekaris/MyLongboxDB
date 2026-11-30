@@ -235,6 +235,14 @@ impl ImportSource {
             && self.headers.iter().any(|h| h == "Copy ID")
     }
 
+    /// What separates names in this file's list cells. A file
+    /// MyLongboxDB wrote uses `;` whatever is chosen, as reading it by
+    /// another would add each list as one name; any other file uses
+    /// `chosen`.
+    pub fn separator(&self, chosen: char) -> char {
+        if self.is_own_format() { ';' } else { chosen }
+    }
+
     /// A photo's file from the archive, by the path its row names.
     pub fn read_photo(&mut self, path: &str) -> std::result::Result<Vec<u8>, String> {
         self.archive
@@ -344,8 +352,8 @@ pub struct ImportSettings {
     /// For each column of the file, the field it fills, or `None` to
     /// leave it out.
     pub mapping: Vec<Option<&'static str>>,
-    /// What separates names in a list cell. MyLongboxDB's own files use
-    /// `;`.
+    /// What separates names in a list cell. MyLongboxDB's own files are
+    /// read with `;` instead, see [`ImportSource::separator`].
     pub separator: char,
     /// The day of the import, for a current value with no date.
     pub today: Date,
@@ -439,7 +447,7 @@ struct Cells<'a> {
 }
 
 impl<'a> Cells<'a> {
-    fn of(row: &'a [String], settings: &ImportSettings) -> Self {
+    fn of(row: &'a [String], settings: &ImportSettings, separator: char) -> Self {
         Cells {
             by_field: settings
                 .mapping
@@ -447,7 +455,7 @@ impl<'a> Cells<'a> {
                 .zip(row)
                 .filter_map(|(field, cell)| Some(((*field)?, cell.as_str())))
                 .collect(),
-            separator: settings.separator,
+            separator,
         }
     }
 
@@ -1024,12 +1032,13 @@ impl Database {
         limit: usize,
     ) -> Result<bool> {
         let end = run.next.saturating_add(limit).min(source.rows.len());
+        let separator = source.separator(settings.separator);
         let apart = run
             .apart
             .get_or_insert_with(|| kept_apart(source, settings));
         while run.next < end {
             let index = run.next;
-            let cells = Cells::of(&source.rows[index], settings);
+            let cells = Cells::of(&source.rows[index], settings, separator);
             let mut new_series = false;
             let outcome = match plan(&cells, settings.today) {
                 Err(problem) => Outcome::Problem(problem),
@@ -1435,8 +1444,9 @@ impl Database {
 /// of their own volume, so the two do not end up as one.
 fn kept_apart(source: &ImportSource, settings: &ImportSettings) -> HashSet<RowUuid> {
     let mut by_name: HashMap<(String, Option<u16>), HashMap<RowUuid, Option<u32>>> = HashMap::new();
+    let separator = source.separator(settings.separator);
     for row in &source.rows {
-        let cells = Cells::of(row, settings);
+        let cells = Cells::of(row, settings, separator);
         let (Ok(Some(id)), Ok(start_year), Ok(volume)) = (
             cells.read("Series ID", uuid),
             cells.read("Start Year", number::<u16>),

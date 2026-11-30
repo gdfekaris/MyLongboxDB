@@ -369,6 +369,9 @@ struct Wizard {
     columns: Vec<adw::ComboRow>,
     columns_group: adw::PreferencesGroup,
     separator: adw::ComboRow,
+    /// Whether MyLongboxDB wrote the file, whose lists are always
+    /// separated by semicolons, so the choice is not offered.
+    own_format: bool,
     /// How the chosen separator reads a list from the file.
     example: adw::ActionRow,
     /// The first rows, to show how the chosen separator reads them.
@@ -399,6 +402,9 @@ impl Wizard {
     }
 
     fn separator(&self) -> char {
+        if self.own_format {
+            return ';';
+        }
         SEPARATORS
             .get(usize::try_from(self.separator.selected()).unwrap_or(0))
             .map_or(';', |s| s.1)
@@ -407,6 +413,9 @@ impl Wizard {
     /// Another separator the file's lists use, when the chosen one is
     /// in none of them.
     fn mismatch(&self) -> Option<char> {
+        if self.own_format {
+            return None;
+        }
         separator_mismatch(&self.samples, &self.mapping(), self.separator())
     }
 
@@ -751,6 +760,7 @@ pub fn open(
 ) {
     let mapping = auto_mapping(source.headers());
     let samples = source.preview(SAMPLED).to_vec();
+    let own_format = source.is_own_format();
 
     // A group's title is read as markup, and a file's name is anyone's.
     let file = adw::PreferencesGroup::builder()
@@ -759,7 +769,7 @@ pub fn open(
             let n = source.len();
             let count = grouped(n);
             let values = [("count", count.as_str())];
-            if source.is_own_format() {
+            if own_format {
                 ngettext_f(
                     "{count} book from MyLongboxDB, so every column is matched already.",
                     "{count} books from MyLongboxDB, so every column is matched already.",
@@ -797,6 +807,8 @@ pub fn open(
         .build();
     file.add(&separator);
     file.add(&example);
+    separator.set_visible(!own_format);
+    example.set_visible(!own_format);
     file.add(&skip);
 
     let columns_group = adw::PreferencesGroup::builder()
@@ -904,6 +916,7 @@ pub fn open(
         columns,
         columns_group,
         separator,
+        own_format,
         example,
         samples,
         skip,

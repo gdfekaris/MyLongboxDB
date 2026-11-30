@@ -873,6 +873,39 @@ fn series_characters_and_teams_are_added_to_the_series() {
     );
 }
 
+#[test]
+fn an_export_is_read_with_semicolons_whatever_is_chosen() {
+    let db = Database::open_in_memory().unwrap();
+    let text = "Series,Start Year,Issue Number,Series Characters\n\
+                Thor,1966,1,Thor; Loki\n";
+    assert_eq!(import(&db, text).added(), 1);
+
+    let export = csv_of(&db);
+    let mut source = ImportSource::from_csv(export.as_bytes()).unwrap();
+    assert!(source.is_own_format());
+    assert_eq!(source.separator(','), ';');
+    let mut settings = settings(&source);
+    settings.separator = ',';
+    let fresh = Database::open_in_memory().unwrap();
+    let report = fresh
+        .import(&mut source, &settings, &|_| unreachable!())
+        .unwrap();
+    assert_eq!(report.added(), 1);
+    let series = fresh.list_series().unwrap()[0].id;
+    let names: Vec<String> = fresh
+        .series_characters(series)
+        .unwrap()
+        .into_iter()
+        .map(|n| n.name)
+        .collect();
+    assert_eq!(names, ["Loki", "Thor"], "not one name, \"Thor; Loki\"");
+
+    // A file from elsewhere is read as chosen.
+    let other = ImportSource::from_csv(text.as_bytes()).unwrap();
+    assert!(!other.is_own_format());
+    assert_eq!(other.separator(','), ',');
+}
+
 /// A live series made the way the add form makes one.
 fn series(
     db: &Database,
