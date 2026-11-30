@@ -79,6 +79,16 @@
   </supports>
 
   <releases>
+    <release version="0.1.12" date="2026-11-30">
+      <description>
+        <p>A security fix for reading HEIC photos, and a fix for importing the app's own exports.</p>
+        <ul>
+          <li>The safety limits applied when reading an HEIC photo are now always the intended ones; before, some could take a wrong value, which now and then refused a good photo and could have left a limit switched off</li>
+          <li>Importing a file MyLongboxDB exported always splits its lists of names correctly, and no longer asks how the names are separated</li>
+          <li>Collections are not upgraded, so they still open in 0.1.11</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.11" date="2026-11-30">
       <description>
         <p>Security updates to two libraries the app is built with.</p>
