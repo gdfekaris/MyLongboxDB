@@ -18,7 +18,7 @@ csv = "1.4.0"
 zip = { version = "9.0.4", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 # Edit distance, for finding what a mistyped search word meant.
 strsim = "0.11.1"
-rusqlite = { version = "0.40.2", features = ["backup", "bundled", "limits"] }
+rusqlite = { version = "0.41.1", features = ["backup", "bundled", "limits"] }
 uuid = { version = "1.28.0", default-features = false, features = ["std", "v4"] }
 # Saved shelves keep their filter rules as JSON in the collection.
 serde = { version = "1.0.229", features = ["derive"] }
