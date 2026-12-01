@@ -275,3 +275,70 @@ pub fn preview(image: &RgbImage, edge: u32) -> RgbImage {
     };
     imageops::resize(image, pw, ph, FilterType::Triangle)
 }
+
+/// The middle of a picture, cut to the shape of a `width` by `height`
+/// frame and shrunk to fill it exactly, for showing many pictures at one
+/// size without holding more of each than is seen. A picture smaller
+/// than the frame either way is returned as it is, never enlarged.
+///
+/// Each pixel is blended from the four nearest, as a picture drawn
+/// smaller on screen is, and in whole numbers, since this runs once for
+/// every cover shown.
+pub fn cover_fit(image: &RgbImage, width: u32, height: u32) -> RgbImage {
+    let (w, h) = image.dimensions();
+    if width == 0 || height == 0 || w < width || h < height {
+        return image.clone();
+    }
+    // The widest and tallest part of the picture with the frame's shape.
+    let across = |side: u32, by: u32, over: u32| {
+        let n = (u64::from(side) * u64::from(by) + u64::from(over) / 2) / u64::from(over);
+        u32::try_from(n).unwrap_or(u32::MAX)
+    };
+    let cut_w = across(h, width, height).clamp(width, w);
+    let cut_h = across(w, height, width).clamp(height, h);
+    let (left, top) = ((w - cut_w) / 2, (h - cut_h) / 2);
+    let columns = taps(left, cut_w, width);
+    let rows = taps(top, cut_h, height);
+    let source = image.as_raw();
+    let stride = w as usize * 3;
+    let mut out = vec![0; width as usize * height as usize * 3];
+    for (line, &(y0, y1, wy)) in out.chunks_exact_mut(width as usize * 3).zip(&rows) {
+        let (upper, _) = source[y0 * stride..(y0 + 1) * stride].as_chunks::<3>();
+        let (lower, _) = source[y1 * stride..(y1 + 1) * stride].as_chunks::<3>();
+        for (pixel, &(x0, x1, wx)) in line.as_chunks_mut::<3>().0.iter_mut().zip(&columns) {
+            let (a, b, c, d) = (upper[x0], upper[x1], lower[x0], lower[x1]);
+            // Weights are bytes, so none of this can overflow, and the
+            // sums stay under 255 * 256 * 256: the shift leaves a byte.
+            let (wx, wy) = (u32::from(wx), u32::from(wy));
+            for n in 0..3 {
+                let above = u32::from(a[n]) * (256 - wx) + u32::from(b[n]) * wx;
+                let below = u32::from(c[n]) * (256 - wx) + u32::from(d[n]) * wx;
+                pixel[n] = ((above * (256 - wy) + below * wy + (1 << 15)) >> 16) as u8;
+            }
+        }
+    }
+    RgbImage::from_raw(width, height, out).unwrap_or_else(|| image.clone())
+}
+
+/// For each of `to` pixels spread evenly over `from` source pixels that
+/// start at `start`: the two source pixels it lies between, and how far
+/// toward the second, in 256ths.
+fn taps(start: u32, from: u32, to: u32) -> Vec<(usize, usize, u8)> {
+    let last = u64::from(from - 1);
+    (0..u64::from(to))
+        .map(|i| {
+            // The centre of pixel `i`, in 256ths of a source pixel,
+            // less the half pixel to the first source centre.
+            let at =
+                (((2 * i + 1) * u64::from(from) * 256) / (2 * u64::from(to))).saturating_sub(128);
+            let first = (at / 256).min(last);
+            let second = (first + 1).min(last);
+            let weight = if first == last { 0 } else { at % 256 };
+            (
+                (u64::from(start) + first) as usize,
+                (u64::from(start) + second) as usize,
+                weight as u8,
+            )
+        })
+        .collect()
+}

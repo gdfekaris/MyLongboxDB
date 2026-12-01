@@ -5,7 +5,7 @@
 //! collection file may have come from someone else.
 
 use std::cell::RefCell;
-use std::collections::{HashMap, VecDeque};
+use std::collections::HashMap;
 use std::path::Path;
 use std::rc::Weak;
 
@@ -13,22 +13,37 @@ use adw::prelude::*;
 use gtk::{gdk, glib};
 use mylongbox_core::{CopyId, CoverPhoto, Database, Side};
 use mylongbox_media::{
-    Edit, MAX_SAVED_SIDE, Output, RgbImage, THUMBNAIL_EDGE, apply_edit, decode_bytes, decode_saved,
-    encode, preview, read_file, upright,
+    Edit, MAX_SAVED_SIDE, Output, RgbImage, THUMBNAIL_EDGE, apply_edit, cover_fit, decode_bytes,
+    decode_saved, encode, preview, read_file, upright,
 };
 
 use crate::i18n::{fill, gettext};
 
-/// Thumbnails kept decoded: a few screens of the cover grid.
-const CACHED: usize = 240;
+/// The size of a cover in the grid; comic covers are about 2:3.
+pub const TILE_WIDTH: i32 = 176;
+pub const TILE_HEIGHT: i32 = 266;
+
+/// Covers kept decoded for the grid. It readies hundreds of tiles at a
+/// time, well beyond those on screen, and readies them all again
+/// whenever the books shown are listed afresh, as after every change to
+/// a book; decoding them each time would hold up the window. A cover at
+/// tile size takes about 140 KB, so this many take under 300 MB.
+const CACHED: usize = 2000;
+
+/// A cover as the grid shows it.
+struct Tile {
+    texture: Option<gdk::Texture>,
+    /// Whether it was kept at its stored size, for a sharper screen.
+    whole: bool,
+    /// When it was last asked for, by the cache's count of askings.
+    used: u64,
+}
 
 #[derive(Default)]
 struct Cache {
     db: Weak<Database>,
-    thumbnails: HashMap<CopyId, Option<gdk::Texture>>,
-    /// In the order they were read, so the first read is the first
-    /// dropped, used since or not.
-    order: VecDeque<CopyId>,
+    tiles: HashMap<CopyId, Tile>,
+    asked: u64,
 }
 
 thread_local! {
@@ -48,42 +63,91 @@ pub fn set_database(db: Weak<Database>) {
 /// Drops what is cached for a copy whose photos changed.
 pub fn forget(copy: CopyId) {
     CACHE.with_borrow_mut(|c| {
-        c.thumbnails.remove(&copy);
-        c.order.retain(|k| *k != copy);
+        c.tiles.remove(&copy);
     });
 }
 
-/// The thumbnail of a copy's front cover, if it has one.
-pub fn thumbnail(copy: CopyId) -> Option<gdk::Texture> {
-    thumbnail_of(copy, Side::Front)
+/// The front cover of a copy as its tile in the grid shows it, if it has
+/// one: cut to the tile's shape and no larger than the tile, so that
+/// every cover of a large collection can be kept ready.
+pub fn tile(copy: CopyId) -> Option<gdk::Texture> {
+    tile_for(copy, sharp_screen())
 }
 
-/// The thumbnail of either side. Only fronts are cached, as the grid
-/// shows those again and again.
-pub fn thumbnail_of(copy: CopyId, side: Side) -> Option<gdk::Texture> {
-    if side == Side::Front
-        && let Some(found) = CACHE.with_borrow(|c| c.thumbnails.get(&copy).cloned())
-    {
+/// Whether any screen draws more than one pixel for each of the app's,
+/// where a cover shrunk to the tile's size would look soft.
+fn sharp_screen() -> bool {
+    gdk::Display::default().is_some_and(|display| {
+        display
+            .monitors()
+            .iter::<gdk::Monitor>()
+            .flatten()
+            .any(|monitor| monitor.scale() > 1.0)
+    })
+}
+
+/// The tile of a copy, kept `whole` at its stored size or shrunk to the
+/// tile's.
+fn tile_for(copy: CopyId, whole: bool) -> Option<gdk::Texture> {
+    let found = CACHE.with_borrow_mut(|c| {
+        c.asked += 1;
+        let asked = c.asked;
+        let tile = c.tiles.get_mut(&copy).filter(|t| t.whole == whole)?;
+        tile.used = asked;
+        Some(tile.texture.clone())
+    });
+    if let Some(found) = found {
         return found;
     }
     let db = CACHE.with_borrow(|c| c.db.upgrade())?;
     let texture = db
-        .photo_thumbnail(copy, side)
+        .photo_thumbnail(copy, Side::Front)
         .ok()
         .flatten()
-        .and_then(|jpeg| thumbnail_texture(&jpeg));
-    if side == Side::Front {
-        CACHE.with_borrow_mut(|c| {
-            if c.order.len() >= CACHED
-                && let Some(oldest) = c.order.pop_front()
-            {
-                c.thumbnails.remove(&oldest);
-            }
-            c.thumbnails.insert(copy, texture.clone());
-            c.order.push_back(copy);
-        });
-    }
+        .and_then(|jpeg| tile_texture(&jpeg, whole));
+    CACHE.with_borrow_mut(|c| {
+        // The one asked for longest ago makes room. Finding it reads
+        // every entry, which takes far less time than the decoding
+        // that a cache this full has just saved.
+        if c.tiles.len() >= CACHED
+            && !c.tiles.contains_key(&copy)
+            && let Some(oldest) = c.tiles.iter().min_by_key(|(_, t)| t.used).map(|(k, _)| *k)
+        {
+            c.tiles.remove(&oldest);
+        }
+        let used = c.asked;
+        c.tiles.insert(
+            copy,
+            Tile {
+                texture: texture.clone(),
+                whole,
+                used,
+            },
+        );
+    });
     texture
+}
+
+/// Decodes a stored thumbnail for a tile of the grid.
+fn tile_texture(jpeg: &[u8], whole: bool) -> Option<gdk::Texture> {
+    let image = decode_saved(jpeg, THUMBNAIL_EDGE).ok()?;
+    if whole {
+        return texture_of(&image);
+    }
+    let (width, height) = (
+        u32::try_from(TILE_WIDTH).ok()?,
+        u32::try_from(TILE_HEIGHT).ok()?,
+    );
+    texture_of(&cover_fit(&image, width, height))
+}
+
+/// The thumbnail of either side of a copy, whole, if it has one.
+pub fn thumbnail_of(copy: CopyId, side: Side) -> Option<gdk::Texture> {
+    let db = CACHE.with_borrow(|c| c.db.upgrade())?;
+    db.photo_thumbnail(copy, side)
+        .ok()
+        .flatten()
+        .and_then(|jpeg| thumbnail_texture(&jpeg))
 }
 
 /// Decodes a stored full-size photo for display, or `None` if it cannot
@@ -305,39 +369,85 @@ mod tests {
     }
 
     #[test]
-    fn thumbnails_are_cached_until_forgotten() {
+    fn tiles_are_cached_until_forgotten() {
         let db = Rc::new(Database::open_in_memory().unwrap());
         let copy = copies(&db, 1)[0];
         set_database(Rc::downgrade(&db));
-        assert!(thumbnail(copy).is_none());
+        assert!(tile(copy).is_none());
         db.set_photo(copy, Side::Front, &photo_of(400, 600))
             .unwrap();
-        assert!(thumbnail(copy).is_none(), "the empty answer is cached");
+        assert!(tile(copy).is_none(), "the empty answer is cached");
         forget(copy);
-        let texture = thumbnail(copy).unwrap();
-        assert_eq!((texture.width(), texture.height()), (213, 320));
-        assert!(thumbnail_of(copy, Side::Back).is_none());
+        let texture = tile(copy).unwrap();
+        assert_eq!((texture.width(), texture.height()), (176, 266));
+        // Another photo is not seen until the copy is forgotten.
+        db.set_photo(copy, Side::Front, &photo_of(900, 300))
+            .unwrap();
+        assert_eq!(tile(copy).unwrap(), texture, "the same texture again");
 
         // Closing the collection leaves nothing to show.
         set_database(Weak::new());
-        assert!(thumbnail(copy).is_none());
+        assert!(tile(copy).is_none());
     }
 
     #[test]
-    fn the_cache_keeps_only_the_most_recent() {
+    fn tiles_are_cut_to_the_grid_or_kept_whole() {
         let db = Rc::new(Database::open_in_memory().unwrap());
-        let copies = copies(&db, CACHED + 10);
+        let copies = copies(&db, 3);
         set_database(Rc::downgrade(&db));
-        for copy in &copies {
-            thumbnail(*copy);
+        // Upright, sideways, and smaller than a tile.
+        db.set_photo(copies[0], Side::Front, &photo_of(400, 600))
+            .unwrap();
+        db.set_photo(copies[1], Side::Front, &photo_of(900, 300))
+            .unwrap();
+        db.set_photo(copies[2], Side::Front, &photo_of(100, 150))
+            .unwrap();
+        let size = |copy, whole| {
+            let texture = tile_for(copy, whole).unwrap();
+            (texture.width(), texture.height())
+        };
+        assert_eq!(size(copies[0], false), (176, 266));
+        assert_eq!(size(copies[1], false), (320, 107), "too short to cut");
+        assert_eq!(size(copies[2], false), (100, 150), "never enlarged");
+        // A sharper screen is given the stored thumbnail, and each kind
+        // takes the other's place in the cache.
+        assert_eq!(size(copies[0], true), (213, 320));
+        assert_eq!(size(copies[0], false), (176, 266));
+        CACHE.with_borrow(|c| assert_eq!(c.tiles.len(), 3));
+
+        // The book's page shows either side whole.
+        let front = thumbnail_of(copies[0], Side::Front).unwrap();
+        assert_eq!((front.width(), front.height()), (213, 320));
+        assert!(thumbnail_of(copies[0], Side::Back).is_none());
+        set_database(Weak::new());
+    }
+
+    #[test]
+    fn the_cache_drops_the_cover_asked_for_longest_ago() {
+        let db = Rc::new(Database::open_in_memory().unwrap());
+        let copies = copies(&db, CACHED + 2);
+        set_database(Rc::downgrade(&db));
+        for copy in &copies[..CACHED] {
+            tile(*copy);
         }
+        // The first is asked for again, so the second is now the oldest.
+        tile(copies[0]);
+        tile(copies[CACHED]);
         CACHE.with_borrow(|c| {
-            assert_eq!(c.thumbnails.len(), CACHED);
-            assert_eq!(c.order.len(), CACHED);
-            assert!(!c.thumbnails.contains_key(&copies[9]));
-            assert!(c.thumbnails.contains_key(&copies[10]));
-            assert!(c.thumbnails.contains_key(&copies[CACHED + 9]));
+            assert_eq!(c.tiles.len(), CACHED);
+            assert!(c.tiles.contains_key(&copies[0]));
+            assert!(!c.tiles.contains_key(&copies[1]));
+            assert!(c.tiles.contains_key(&copies[CACHED]));
         });
+        tile(copies[CACHED + 1]);
+        CACHE.with_borrow(|c| {
+            assert_eq!(c.tiles.len(), CACHED);
+            assert!(c.tiles.contains_key(&copies[0]));
+            assert!(!c.tiles.contains_key(&copies[2]));
+        });
+        // One already kept takes no other's place.
+        tile(copies[5]);
+        CACHE.with_borrow(|c| assert_eq!(c.tiles.len(), CACHED));
         set_database(Weak::new());
     }
 

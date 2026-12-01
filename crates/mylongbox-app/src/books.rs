@@ -32,9 +32,8 @@ pub struct BookWidgets {
     needs: gtk::Label,
 }
 
-/// Comic covers are about 2:3.
-const COVER_WIDTH: i32 = 176;
-const COVER_HEIGHT: i32 = 266;
+const COVER_WIDTH: i32 = covers::TILE_WIDTH;
+const COVER_HEIGHT: i32 = covers::TILE_HEIGHT;
 
 impl RelmGridItem for Book {
     type Root = gtk::Box;
@@ -176,7 +175,7 @@ impl RelmGridItem for Book {
 
     fn bind(&mut self, widgets: &mut BookWidgets, root: &mut gtk::Box) {
         let row = &self.0;
-        let texture = covers::thumbnail(row.copy);
+        let texture = covers::tile(row.copy);
         widgets.photo.set_paintable(texture.as_ref());
         widgets.photo.set_visible(texture.is_some());
         widgets.missing.set_visible(texture.is_none());

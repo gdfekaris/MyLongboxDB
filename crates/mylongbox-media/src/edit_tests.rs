@@ -4,7 +4,7 @@ use image::imageops;
 use image::{Rgb, RgbImage};
 
 use crate::edit::{
-    Crop, Edit, MAX_STRAIGHTEN, MIN_CROP, Mapping, apply, preview, sample, turned_size,
+    Crop, Edit, MAX_STRAIGHTEN, MIN_CROP, Mapping, apply, cover_fit, preview, sample, turned_size,
 };
 
 /// A picture where every pixel differs, so any misplacement shows.
@@ -254,4 +254,49 @@ fn previews_are_small_copies() {
         (800, 1200)
     );
     assert_eq!(preview(&pattern(300, 200), 1200).dimensions(), (300, 200));
+}
+
+#[test]
+fn a_picture_is_cut_and_shrunk_to_fill_a_frame() {
+    // Wider than the frame's shape, taller than it, and sideways: each
+    // comes out at the frame's size.
+    for (w, h) in [(219, 320), (200, 320), (480, 320), (2000, 400)] {
+        assert_eq!(
+            cover_fit(&pattern(w, h), 176, 266).dimensions(),
+            (176, 266),
+            "{w} by {h}"
+        );
+    }
+    // Already the frame's size: nothing changes.
+    let exact = pattern(176, 266);
+    assert_eq!(cover_fit(&exact, 176, 266), exact);
+    // Smaller than the frame either way: kept whole rather than enlarged.
+    for (w, h) in [(100, 150), (176, 200), (150, 400), (320, 213)] {
+        let small = pattern(w, h);
+        assert_eq!(cover_fit(&small, 176, 266), small, "{w} by {h}");
+    }
+    assert_eq!(cover_fit(&exact, 0, 266), exact);
+}
+
+#[test]
+fn a_picture_cut_to_a_frame_keeps_its_middle() {
+    // Left third red, middle green, right blue: a frame half as wide
+    // for its height shows the green, with no red or blue edge left.
+    let stripes = RgbImage::from_fn(300, 100, |x, _| match x / 100 {
+        0 => Rgb([255, 0, 0]),
+        1 => Rgb([0, 255, 0]),
+        _ => Rgb([0, 0, 255]),
+    });
+    let cut = cover_fit(&stripes, 50, 100);
+    assert_eq!(cut.dimensions(), (50, 100));
+    assert!(cut.pixels().all(|p| *p == Rgb([0, 255, 0])));
+    // Top third red, middle green, bottom blue, cut to a wide frame.
+    let bands = RgbImage::from_fn(100, 300, |_, y| match y / 100 {
+        0 => Rgb([255, 0, 0]),
+        1 => Rgb([0, 255, 0]),
+        _ => Rgb([0, 0, 255]),
+    });
+    let cut = cover_fit(&bands, 100, 50);
+    assert_eq!(cut.dimensions(), (100, 50));
+    assert!(cut.pixels().all(|p| *p == Rgb([0, 255, 0])));
 }
