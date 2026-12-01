@@ -1,0 +1,680 @@
+/* Machine: the app as the console of the machine it runs on. The
+ * window is a circuit board seen from above: a dark substrate ruled
+ * in fine squares, panels laid on it like chip packages, each with
+ * its row of pins and the notch that marks pin one, and a bus down
+ * the side with a pad for every place to go. Keys have two corners
+ * cut, as parts are keyed to fit one way round. Labels are
+ * silk-screened: small, capital, evenly spaced, in the typeface of a
+ * terminal. Whatever is live or chosen carries the one signal colour,
+ * and in the dark it glows a little, as a lit display does; amber
+ * warns and red stops. A cover pointed at is bracketed, as a sensor
+ * marks what it has found. In the light it is the same board in a
+ * clean room, pale ceramic and graphite, with nothing glowing.
+ *
+ * Every part is a flat fill, a one-pixel line, or a few of them
+ * layered, with no shadows cast, which keeps the style quick to draw.
+ *
+ * The title bar keeps the navy fade it had as Retro Desktop. */
+
+:root {
+  --substrate: #e3e8ec;
+  --panel: #f2f5f7;
+  --raised: #ffffff;
+  --well: #ffffff;
+  --trace: #b9c4cd;
+  --trace-lit: #7c8d9c;
+  --ink: #0f1b26;
+  --dim: #4d5d6b;
+  --signal: #0a5fb0;
+  --signal-ink: #ffffff;
+  --signal-wash: rgba(10, 95, 176, 0.12);
+  --glow: none;
+  --amber: #9a5800;
+  --amber-wash: #fbe6c2;
+  --stop: #b3202e;
+  --go: #1c7c3c;
+  --grid: rgba(15, 27, 38, 0.05);
+  --grid-major: rgba(15, 27, 38, 0.07);
+  --title-a: #000080;
+  --title-b: #1084d0;
+
+  --window-bg-color: var(--substrate);
+  --window-fg-color: var(--ink);
+  --view-bg-color: var(--panel);
+  --view-fg-color: var(--ink);
+  --card-bg-color: var(--panel);
+  --card-fg-color: var(--ink);
+  --dialog-bg-color: var(--substrate);
+  --dialog-fg-color: var(--ink);
+  --popover-bg-color: var(--raised);
+  --popover-fg-color: var(--ink);
+  --sidebar-bg-color: var(--panel);
+  --sidebar-fg-color: var(--ink);
+  --sidebar-backdrop-color: var(--panel);
+  --sidebar-border-color: var(--trace);
+  --headerbar-bg-color: var(--title-a);
+  --headerbar-fg-color: #ffffff;
+  --headerbar-backdrop-color: var(--title-a);
+  --headerbar-border-color: var(--signal);
+  --accent-bg-color: var(--signal);
+  --accent-fg-color: var(--signal-ink);
+  --accent-color: var(--signal);
+  --destructive-bg-color: var(--stop);
+  --destructive-fg-color: #ffffff;
+  --destructive-color: var(--stop);
+  --success-color: var(--go);
+  --warning-color: var(--amber);
+  --error-color: var(--stop);
+  --thumbnail-bg-color: var(--panel);
+  --window-radius: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --substrate: #070b10;
+    --panel: #0e141b;
+    --raised: #151e27;
+    --well: #04070a;
+    --trace: #223040;
+    --trace-lit: #456075;
+    --ink: #d9e6f0;
+    --dim: #8399ab;
+    --signal: #2ff0dc;
+    --signal-ink: #00110f;
+    --signal-wash: rgba(47, 240, 220, 0.12);
+    --glow: 0 0 9px rgba(47, 240, 220, 0.65);
+    --amber: #ffb238;
+    --amber-wash: #3a2a08;
+    --stop: #ff5c6c;
+    --go: #5ee08a;
+    --grid: rgba(120, 200, 230, 0.045);
+    --grid-major: rgba(120, 200, 230, 0.075);
+    --title-a: #000060;
+    --title-b: #007878;
+
+    --destructive-bg-color: #c03040;
+  }
+}
+
+/* The board shows wherever nothing is laid on it: the substrate ruled
+ * in fine squares, every fourth line a little heavier. It is drawn
+ * once, on the window, and what lies over it is left clear. */
+window.background {
+  background-color: var(--substrate);
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+gridview, statuspage, navigation-view, navigation-view > page {
+  background-color: transparent;
+  background-image: none;
+}
+
+/* Body text is plain and easy to read; everything that names or
+ * counts is set in the terminal's face. */
+window {
+  font-family: "Adwaita Sans", "Inter", "Cantarell", sans-serif;
+}
+headerbar .title, button, toggle-group > toggle, .heading, .title-1, .title-2,
+.title-3, .title-4, .caption, .caption-heading, .numeric, .cover-badge,
+list.navigation-sidebar > row, popover modelbutton, columnview > header,
+actionbar label, tooltip, statuspage .title, toast, banner {
+  font-family: "Adwaita Mono", "Noto Sans Mono", "DejaVu Sans Mono", monospace;
+}
+/* Silk-screened labels: capitals, and evenly spaced where the label
+ * has room to be. Keys are left unspaced: a key's label is cut short
+ * to the room it would need without the spacing. */
+button, toggle-group > toggle, .heading, list.navigation-sidebar > row,
+columnview > header, statuspage .title {
+  text-transform: uppercase;
+}
+.heading, list.navigation-sidebar > row, statuspage .title {
+  letter-spacing: 0.08em;
+}
+button, toggle-group > toggle, list.navigation-sidebar > row {
+  font-size: 0.9em;
+}
+/* What is lit glows, in the dark. */
+.heading, statuspage .title, .title-1, list.navigation-sidebar > row:selected,
+actionbar > revealer > box > box > label {
+  text-shadow: var(--glow);
+}
+
+/* Square corners throughout. */
+window, button, toggle-group, toggle-group > toggle, entry, spinbutton,
+popover > contents, .card, list.boxed-list, list.boxed-list > row, row, switch,
+switch > slider, checkbutton > check, dropdown > button, combobox > button,
+.cover-badge, banner > revealer > widget, dialog.floating sheet, toast,
+scale > trough, scale > trough > slider, scale > trough > highlight,
+progressbar > trough, progressbar > trough > progress, tooltip, tooltip > *,
+.osd, frame, textview, scrollbar slider, modelbutton, menubutton > button {
+  border-radius: 0;
+}
+
+/* Title bars: the navy fade, with white titles, over a line of the
+ * signal. Titles keep their own letters and spacing: a title is cut
+ * short to the room it would need without either. */
+headerbar {
+  background-image: linear-gradient(to right, var(--title-a), var(--title-b));
+  color: #ffffff;
+  box-shadow: none;
+  border-bottom: 1px solid var(--signal);
+}
+headerbar .title {
+  font-weight: bold;
+}
+headerbar:backdrop .title, headerbar:backdrop .subtitle {
+  opacity: 0.6;
+}
+
+/* Keys have their top left and bottom right corners cut. A key is
+ * two layers cut alike, its outline and, a pixel inside that, its
+ * face; each state only changes their colours. It lights when pointed
+ * at, and fills with the signal when pressed or switched on. */
+button, toggle-group > toggle, .cover-badge {
+  --key-line: var(--trace-lit);
+  --key-face: var(--raised);
+  background-color: transparent;
+  background-image:
+    linear-gradient(135deg, transparent 4.6px, var(--key-face) 4.6px,
+      var(--key-face) calc(100% - 4.6px), transparent calc(100% - 4.6px)),
+    linear-gradient(135deg, transparent 5px, var(--key-line) 5px,
+      var(--key-line) calc(100% - 5px), transparent calc(100% - 5px));
+  background-size: calc(100% - 2px) calc(100% - 2px), 100% 100%;
+  background-position: 1px 1px, 0 0;
+  background-repeat: no-repeat;
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+button, toggle-group > toggle {
+  color: var(--ink);
+  font-weight: bold;
+}
+button:hover, toggle-group > toggle:hover {
+  --key-line: var(--signal);
+  color: var(--signal);
+}
+button:active, button:checked, toggle-group > toggle:checked {
+  --key-line: var(--signal);
+  --key-face: var(--signal);
+  color: var(--signal-ink);
+}
+button.flat:not(:hover):not(:checked):not(:active) {
+  --key-line: transparent;
+  --key-face: transparent;
+}
+button.suggested-action {
+  --key-line: var(--signal);
+  --key-face: var(--signal);
+  color: var(--signal-ink);
+}
+button.suggested-action:hover, button.suggested-action:active {
+  --key-face: var(--raised);
+  color: var(--signal);
+}
+button.destructive-action {
+  --key-line: var(--stop);
+  color: var(--stop);
+}
+button.destructive-action:hover, button.destructive-action:active {
+  --key-face: var(--stop);
+  color: #ffffff;
+}
+button:disabled, button:disabled label {
+  --key-line: var(--trace);
+  color: var(--trace-lit);
+}
+toggle-group {
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+/* On the title bar the keys are drawn in its white. */
+headerbar button, headerbar toggle-group > toggle {
+  --key-line: rgba(255, 255, 255, 0.55);
+  --key-face: rgba(0, 0, 40, 0.35);
+  color: #ffffff;
+}
+headerbar button.flat:not(:hover):not(:checked):not(:active) {
+  --key-line: transparent;
+  --key-face: transparent;
+  color: #ffffff;
+}
+headerbar button:hover, headerbar toggle-group > toggle:hover {
+  --key-line: #ffffff;
+  --key-face: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+headerbar button:active, headerbar button:checked,
+headerbar toggle-group > toggle:checked {
+  --key-line: #ffffff;
+  --key-face: #ffffff;
+  color: var(--title-a);
+}
+/* The key that saves or confirms stands out in the bar's white. */
+headerbar button.suggested-action {
+  --key-line: #ffffff;
+  --key-face: #ffffff;
+  color: var(--title-a);
+}
+headerbar button.suggested-action:hover {
+  --key-face: rgba(255, 255, 255, 0.82);
+  color: var(--title-a);
+}
+windowcontrols > button {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+}
+windowcontrols > button > image {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+windowcontrols > button.close:hover {
+  --key-line: var(--stop);
+  --key-face: var(--stop);
+}
+
+/* Wells to type into: sunk to the board's darkest, with a trace round
+ * them that carries the signal while typed in. */
+entry, spinbutton, searchbar entry, textview {
+  background-color: var(--well);
+  color: var(--ink);
+  border: 1px solid var(--trace-lit);
+  box-shadow: none;
+  caret-color: var(--signal);
+}
+entry:focus-within, spinbutton:focus-within {
+  border-color: var(--signal);
+  outline-color: var(--signal);
+}
+/* Number boxes inside a list row keep the row's own face. */
+row spinbutton {
+  background: none;
+  border: none;
+}
+selection {
+  background-color: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* Panels are chip packages: a flat body with a trace round it and, at
+ * the top left, the notch that marks pin one. */
+list.boxed-list, .card {
+  background-color: var(--panel);
+  background-image: linear-gradient(135deg, var(--trace-lit) 0, var(--trace-lit) 6px, transparent 6px);
+  background-repeat: no-repeat;
+  border: 1px solid var(--trace);
+  box-shadow: none;
+}
+list.boxed-list > row {
+  box-shadow: none;
+  border-bottom: 1px solid var(--trace);
+}
+list.boxed-list > row:last-child {
+  border-bottom: none;
+}
+separator {
+  background-color: var(--trace);
+}
+
+/* What is chosen carries the signal: a wash over it and a bar down
+ * its left edge, like a line held high. */
+columnview > listview > row:selected, listview.navigation-sidebar > row:selected,
+list > row:selected {
+  background-color: var(--signal-wash);
+  color: var(--signal);
+  box-shadow: inset 3px 0 var(--signal);
+}
+
+/* The sidebar is a bus: one trace down its side with a pad at every
+ * place to go. The pad of the place shown is lit and joined to its
+ * name. */
+.sidebar-pane {
+  background-color: var(--panel);
+  background-image: none;
+}
+list.navigation-sidebar {
+  background-color: transparent;
+  background-image: linear-gradient(var(--trace-lit), var(--trace-lit));
+  background-size: 1px 100%;
+  background-position: 16px 0;
+  background-repeat: no-repeat;
+}
+list.navigation-sidebar > row {
+  font-weight: bold;
+  padding-left: 22px;
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle, var(--panel) 0, var(--panel) 2px,
+      var(--trace-lit) 2.5px, var(--trace-lit) 4px, transparent 4.5px);
+  background-size: 11px 11px;
+  background-position: 5px center;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+list.navigation-sidebar > row:hover:not(:selected) {
+  color: var(--signal);
+  background-image:
+    radial-gradient(circle, var(--panel) 0, var(--panel) 2px,
+      var(--signal) 2.5px, var(--signal) 4px, transparent 4.5px);
+}
+list.navigation-sidebar > row:selected {
+  background-color: var(--signal-wash);
+  color: var(--signal);
+  box-shadow: none;
+  background-image:
+    radial-gradient(circle, var(--signal) 0, var(--signal) 4px, transparent 4.5px),
+    linear-gradient(var(--signal), var(--signal));
+  background-size: 11px 11px, 14px 1px;
+  background-position: 5px center, 14px center;
+}
+
+/* The gallery lies on the bare board. A cover pointed at or chosen is
+ * bracketed at its corners; covers themselves keep a plain edge, with
+ * no notch under them. */
+gridview {
+  color: var(--ink);
+}
+gridview .card {
+  background-image: none;
+  border-color: var(--trace-lit);
+}
+gridview .dim-label {
+  color: var(--dim);
+  opacity: 1;
+}
+gridview .warning {
+  color: var(--amber);
+}
+gridview > child {
+  background-color: transparent;
+}
+gridview > child:hover, gridview > child:selected {
+  background-image:
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal));
+  background-size:
+    14px 2px, 2px 14px, 14px 2px, 2px 14px,
+    14px 2px, 2px 14px, 14px 2px, 2px 14px;
+  background-position:
+    0 0, 0 0, 100% 0, 100% 0,
+    0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+gridview > child:selected {
+  background-color: var(--signal-wash);
+}
+gridview > child:hover .card, gridview > child:selected .card {
+  border-color: var(--signal);
+}
+columnview {
+  background-color: var(--panel);
+}
+columnview > header > button {
+  background-image: none;
+  background-color: var(--raised);
+  border: none;
+  border-bottom: 1px solid var(--trace-lit);
+  color: var(--dim);
+}
+
+/* Settings and a book's details come in modules: a package with its
+ * name printed inside it, the pin-one notch, a live rail and a row of
+ * pins along its top edge, and a bracket closing its far corner. */
+preferencesgroup > box {
+  background-color: var(--panel);
+  background-image:
+    linear-gradient(135deg, var(--signal) 0, var(--signal) 8px, transparent 8px),
+    linear-gradient(var(--signal), var(--signal)),
+    repeating-linear-gradient(to right,
+      var(--trace-lit) 0, var(--trace-lit) 2px, transparent 2px, transparent 8px),
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal));
+  background-size: 100% 100%, 72px 2px, 100% 4px, 18px 2px, 2px 18px;
+  background-position: 0 0, 0 0, 80px 0, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  border: 1px solid var(--trace);
+}
+preferencesgroup > box > box {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+preferencesgroup > box > box:first-child {
+  margin-top: 14px;
+}
+preferencesgroup > box > box:last-child {
+  margin-bottom: 10px;
+}
+preferencesgroup .labels > .heading {
+  color: var(--signal);
+}
+/* A module's own lists sit in it without a second package. */
+preferencesgroup list.boxed-list {
+  background-color: var(--raised);
+  background-image: none;
+}
+
+/* The status line reads like a row of registers. */
+actionbar > revealer > box, searchbar > revealer > box {
+  background-color: var(--panel);
+  box-shadow: none;
+  border: none;
+  border-top: 1px solid var(--trace-lit);
+}
+searchbar > revealer > box {
+  border-top: none;
+  border-bottom: 1px solid var(--trace-lit);
+}
+actionbar > revealer > box > box > label {
+  padding: 1px 8px;
+  border: 1px solid var(--trace-lit);
+  background-color: var(--well);
+  color: var(--signal);
+  opacity: 1;
+}
+banner > revealer > widget {
+  background-color: var(--amber-wash);
+  color: var(--ink);
+  border-bottom: 1px solid var(--amber);
+  box-shadow: inset 3px 0 var(--amber);
+}
+
+/* Menus: a raised panel with a lit edge and no pointer back at the
+ * button; the item pointed at carries the signal. */
+popover > contents {
+  background-color: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--signal);
+  box-shadow: none;
+}
+popover > arrow {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+popover modelbutton:hover, popover modelbutton:selected {
+  background-color: var(--signal-wash);
+  color: var(--signal);
+  box-shadow: inset 3px 0 var(--signal);
+}
+/* A dialog is a panel held up in front of the board, bracketed at
+ * its corners. */
+dialog.floating sheet {
+  background-color: var(--substrate);
+  color: var(--ink);
+  border: 1px solid var(--trace-lit);
+  box-shadow: 0 0 0 1px var(--well);
+  background-image:
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal)),
+    linear-gradient(var(--signal), var(--signal));
+  background-size: 28px 2px, 2px 28px, 28px 2px, 2px 28px;
+  background-position: 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+toast {
+  background-color: var(--raised);
+  color: var(--ink);
+  border: 1px solid var(--signal);
+  box-shadow: inset 3px 0 var(--signal);
+}
+toast button {
+  color: var(--signal);
+}
+
+/* Pages that stand alone, such as the start page, are the bare board
+ * with their words lit. */
+statuspage {
+  color: var(--ink);
+}
+statuspage .title {
+  color: var(--signal);
+}
+
+/* Check boxes fill with the signal; switches are slide switches with
+ * a square knob that lights. */
+checkbutton > check, checkbutton > radio {
+  background-color: var(--well);
+  border: 1px solid var(--trace-lit);
+  box-shadow: none;
+  color: var(--signal-ink);
+}
+checkbutton > radio {
+  border-radius: 100%;
+}
+checkbutton > check:checked, checkbutton > radio:checked {
+  background-color: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+}
+switch {
+  background-color: var(--well);
+  border: 1px solid var(--trace-lit);
+  box-shadow: none;
+}
+switch:checked {
+  background-color: var(--signal-wash);
+  border-color: var(--signal);
+}
+switch > slider {
+  background-color: var(--trace-lit);
+  border: none;
+  box-shadow: none;
+}
+switch:checked > slider {
+  background-color: var(--signal);
+}
+
+/* Scroll bars stay in view: a narrow channel whose block is finned
+ * like a heat sink, and takes the signal when held. */
+scrollbar {
+  background-color: var(--panel);
+  border: none;
+}
+scrollbar.vertical {
+  border-left: 1px solid var(--trace);
+}
+scrollbar.horizontal {
+  border-top: 1px solid var(--trace);
+}
+scrollbar slider {
+  --fin: var(--trace-lit);
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  min-width: 9px;
+  min-height: 9px;
+  margin: 2px;
+}
+scrollbar.vertical slider {
+  min-height: 28px;
+  background-image: repeating-linear-gradient(to bottom,
+    var(--fin) 0, var(--fin) 2px, transparent 2px, transparent 4px);
+}
+scrollbar.horizontal slider {
+  min-width: 28px;
+  background-image: repeating-linear-gradient(to right,
+    var(--fin) 0, var(--fin) 2px, transparent 2px, transparent 4px);
+}
+scrollbar slider:hover, scrollbar slider:active {
+  --fin: var(--signal);
+}
+
+/* Progress fills in segments, as a bank of lamps does. */
+progressbar > trough {
+  background-color: var(--well);
+  border: 1px solid var(--trace-lit);
+  box-shadow: none;
+  min-height: 8px;
+}
+progressbar > trough > progress {
+  background-color: transparent;
+  background-image: repeating-linear-gradient(to right,
+    var(--signal) 0, var(--signal) 6px, transparent 6px, transparent 8px);
+  min-height: 8px;
+}
+scale > trough {
+  background-color: var(--well);
+  border: 1px solid var(--trace-lit);
+}
+scale > trough > highlight {
+  background-color: var(--signal);
+}
+scale > trough > slider {
+  background-color: var(--raised);
+  border: 1px solid var(--signal);
+  box-shadow: none;
+}
+
+label:disabled {
+  color: var(--trace-lit);
+}
+.dim-label {
+  color: var(--dim);
+  opacity: 1;
+}
+
+tooltip {
+  background-color: var(--well);
+  color: var(--ink);
+  border: 1px solid var(--signal);
+  box-shadow: none;
+}
+
+/* A grade over a cover is a part number stamped on a package, on a
+ * plate cut like a key. */
+.cover-badge {
+  --key-line: var(--signal);
+  --key-face: rgba(4, 7, 10, 0.9);
+  color: #ffffff;
+  padding: 1px 7px;
+}
+
+/* Keyboard focus is a fine line of the signal just inside the
+ * control. */
+*:focus-visible {
+  outline-color: var(--signal);
+}
+button:focus-visible, toggle-group > toggle:focus-visible,
+checkbutton:focus-visible, row:focus-visible, modelbutton:focus-visible,
+gridview > child:focus-visible, columnview > listview > row:focus-visible,
+dropdown:focus-visible, switch:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: -3px;
+}
+headerbar button:focus-visible, headerbar toggle-group > toggle:focus-visible {
+  outline-color: #ffffff;
+}

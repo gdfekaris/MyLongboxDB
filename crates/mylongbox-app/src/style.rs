@@ -16,9 +16,10 @@ pub enum Style {
     /// The GNOME look the app has always had.
     #[default]
     Standard,
-    /// Grey bevelled controls and navy title bars of early-1990s
-    /// desktops, with smooth modern type.
-    Retro,
+    /// The console of the machine itself: a circuit board of flat
+    /// panels, fine traces and one signal colour, under navy title
+    /// bars.
+    Machine,
     /// A 1930s Los Angeles newsstand in an Art Deco tower: gold,
     /// turquoise and geometric in its bones, inky and bright in its
     /// details.
@@ -29,8 +30,9 @@ pub enum Style {
 pub const STYLES: [(&str, Style); 3] = [
     // Translators: the app's usual look.
     (gettext_noop("Standard"), Style::Standard),
-    // Translators: a look styled after early-1990s desktop computers.
-    (gettext_noop("Retro Desktop"), Style::Retro),
+    // Translators: a look styled after circuit boards and computer
+    // hardware.
+    (gettext_noop("Machine"), Style::Machine),
     // Translators: a look mixing 1930s comic books with Art Deco.
     (gettext_noop("Deco Pulp"), Style::Pulp),
 ];
@@ -40,19 +42,24 @@ impl Style {
     pub fn key(self) -> &'static str {
         match self {
             Self::Standard => "standard",
-            Self::Retro => "retro",
+            Self::Machine => "machine",
             Self::Pulp => "pulp",
         }
     }
 
     pub fn from_key(key: &str) -> Option<Self> {
+        // Machine took the place of a style kept as "retro"; whoever
+        // had chosen that one has Machine.
+        if key == "retro" {
+            return Some(Self::Machine);
+        }
         STYLES.iter().map(|s| s.1).find(|s| s.key() == key)
     }
 
     fn css(self) -> &'static str {
         match self {
             Self::Standard => "",
-            Self::Retro => include_str!("styles/retro.css"),
+            Self::Machine => include_str!("styles/machine.css"),
             Self::Pulp => include_str!("styles/pulp.css"),
         }
     }
@@ -87,14 +94,13 @@ thread_local! {
     static ADDED: Cell<bool> = const { Cell::new(false) };
     static CURRENT: Cell<Style> = const { Cell::new(Style::Standard) };
     static CHASE: RefCell<Option<glib::SourceId>> = const { RefCell::new(None) };
-    /// The desktop's own window-button layout and scroll bars, from
-    /// before a style changed them.
-    static DESKTOP: RefCell<Option<(Option<glib::GString>, bool)>> = const { RefCell::new(None) };
+    /// Whether the desktop's own scroll bars appear over the content,
+    /// from before a style changed that.
+    static DESKTOP: RefCell<Option<bool>> = const { RefCell::new(None) };
 }
 
-/// Window furniture beyond the stylesheets: Retro Desktop's control-menu
-/// box at the left of the title bar, and, for Retro Desktop and Deco
-/// Pulp, scroll bars that stay in view rather than appearing over the
+/// Window furniture beyond the stylesheets: for Machine and Deco Pulp,
+/// scroll bars that stay in view rather than appearing over the
 /// content, so they can be drawn in the style. Any other style gets the
 /// desktop's own back.
 fn furnish(style: Style) {
@@ -102,21 +108,9 @@ fn furnish(style: Style) {
         return;
     };
     DESKTOP.with_borrow_mut(|desktop| {
-        let (layout, overlay) = desktop
-            .get_or_insert_with(|| {
-                (
-                    settings.gtk_decoration_layout(),
-                    settings.is_gtk_overlay_scrolling(),
-                )
-            })
-            .clone();
-        if style == Style::Retro {
-            settings.set_gtk_decoration_layout(Some("icon:minimize,maximize,close"));
-        } else {
-            settings.set_gtk_decoration_layout(layout.as_deref());
-        }
+        let overlay = *desktop.get_or_insert_with(|| settings.is_gtk_overlay_scrolling());
         settings.set_gtk_overlay_scrolling(match style {
-            Style::Retro | Style::Pulp => false,
+            Style::Machine | Style::Pulp => false,
             Style::Standard => overlay,
         });
     });
@@ -250,6 +244,8 @@ mod tests {
             assert_eq!(Scheme::from_key(scheme.key()), Some(scheme));
         }
         assert_eq!(Style::from_key("neon"), None);
+        // A settings file from when the style was Retro Desktop.
+        assert_eq!(Style::from_key("retro"), Some(Style::Machine));
         assert_eq!(Scheme::from_key("auto"), None);
     }
 
@@ -258,7 +254,7 @@ mod tests {
         CURRENT.set(Style::Pulp);
         assert_eq!(word("Everything"), "The Stacks");
         assert_eq!(word("Comics"), "Comics");
-        CURRENT.set(Style::Retro);
+        CURRENT.set(Style::Machine);
         assert_eq!(word("Everything"), "Everything");
         CURRENT.set(Style::Standard);
     }
