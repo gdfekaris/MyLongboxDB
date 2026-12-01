@@ -221,6 +221,33 @@ impl MainWindow {
         self.imp().stack.set_visible_child_name(page);
     }
 
+    /// Shows that a collection is being made ready, in place of
+    /// everything else, until `show_welcome` shows what is ready.
+    pub fn show_loading(&self) {
+        self.imp().stack.set_visible_child_name("loading");
+    }
+
+    /// Runs `then` once the window has drawn itself as it is now, so
+    /// that what was just put on it is seen before work that holds it
+    /// up. A window that is not being drawn, such as a minimized one,
+    /// would never get there, so `then` runs after a moment regardless.
+    pub fn after_drawing(&self, then: impl FnOnce() + 'static) {
+        let then = std::rc::Rc::new(std::cell::Cell::new(Some(then)));
+        let run = move || {
+            if let Some(then) = then.take() {
+                then();
+            }
+        };
+        // The frame this is called in draws the window; idle work
+        // comes after drawing.
+        let drawn = run.clone();
+        self.add_tick_callback(move |_, _| {
+            glib::idle_add_local_once(drawn.clone());
+            glib::ControlFlow::Break
+        });
+        glib::timeout_add_local_once(std::time::Duration::from_millis(300), run);
+    }
+
     pub fn sidebar(&self) -> gtk::ListBox {
         self.imp().sidebar.get()
     }

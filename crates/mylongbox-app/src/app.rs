@@ -256,6 +256,9 @@ pub struct App {
     /// Counts collections opened, so work finishing in the background
     /// can tell whether the one it was for is still open.
     opened: u64,
+    /// Whether the window says the open collection is loading, its
+    /// books not yet shown.
+    loading: bool,
     /// The add or edit form, while one is open.
     form: Option<Form>,
     /// What changed beneath the form while it was open, shown once it
@@ -310,6 +313,10 @@ pub struct App {
     /// Set once quitting has been confirmed, so the window may close.
     quitting: Rc<Cell<bool>>,
 }
+
+/// From this many books, a collection is slow enough to show that the
+/// window first says it is loading.
+const SLOW_TO_SHOW: usize = 100;
 
 #[derive(Debug)]
 pub enum AppMsg {
@@ -394,6 +401,9 @@ pub enum AppMsg {
     SettingsChanged(Settings),
     RatesChanged,
     OpenCollectionNamed(String),
+    /// Show the books of the collection opened as this number, now that
+    /// the window says it is loading.
+    ShowOpened(u64),
     RenameCollection(String),
     DoRenameCollection(String, String),
     ConfirmDeleteCollection(String),
@@ -792,6 +802,7 @@ impl Component for App {
             store,
             open: None,
             opened: 0,
+            loading: false,
             form: None,
             behind_form: None,
             recent_copy: None,
@@ -1429,6 +1440,13 @@ impl Component for App {
             AppMsg::RatesChanged => {
                 self.refresh_display(root);
                 self.back_to_section(root);
+            }
+            AppMsg::ShowOpened(opened) => {
+                // Anything that showed the collection meanwhile, or
+                // opened another, has done this already.
+                if self.loading && opened == self.opened {
+                    self.show(root);
+                }
             }
             AppMsg::OpenCollectionNamed(name) => {
                 if self.leave_form(root, &sender, AppMsg::OpenCollectionNamed(name.clone())) {
@@ -3017,7 +3035,22 @@ impl App {
         self.refresh_sidebar(root);
         self.update_save_button();
         self.refresh_display(root);
-        self.show(root);
+        // Showing a large collection takes a moment, most of it spent
+        // readying covers, during which the window cannot draw. It says
+        // so first, and shows the books once that has been drawn.
+        let large = self.open.as_ref().is_some_and(|(_, db)| {
+            db.browse(Shelf::Everything)
+                .is_ok_and(|rows| rows.len() >= SLOW_TO_SHOW)
+        });
+        if large {
+            self.loading = true;
+            self.update_actions(root);
+            root.show_loading();
+            let (sender, opened) = (self.sender.clone(), self.opened);
+            root.after_drawing(move || sender.input(AppMsg::ShowOpened(opened)));
+        } else {
+            self.show(root);
+        }
     }
 
     /// Turns on the actions that fit: most need an open collection, and
@@ -3054,6 +3087,7 @@ impl App {
     /// Shows the welcome page, or the current section of the open
     /// collection, reading it afresh.
     fn show(&mut self, root: &MainWindow) {
+        self.loading = false;
         root.show_welcome(self.open.is_none());
         self.update_actions(root);
         if self.open.is_none() {

@@ -63,6 +63,22 @@ template $MainWindow: Adw.ApplicationWindow {
       }
 
       Adw.ViewStackPage {
+        name: "loading";
+
+        child: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            show-title: false;
+          }
+
+          content: Adw.StatusPage {
+            title: _("Loading…");
+            description: _("Getting your covers ready.");
+          };
+        };
+      }
+
+      Adw.ViewStackPage {
         name: "collection";
 
         child: Adw.NavigationSplitView split_view {
