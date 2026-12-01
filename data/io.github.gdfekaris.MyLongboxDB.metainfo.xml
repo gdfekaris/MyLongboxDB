@@ -79,6 +79,17 @@
   </supports>
 
   <releases>
+    <release version="0.1.13" date="2026-12-01">
+      <description>
+        <p>A new style, Machine, and a quicker window after saving.</p>
+        <ul>
+          <li>Machine takes the place of Retro Desktop in Preferences: the app drawn as a circuit board, light or dark, under the same navy title bars. If you had chosen Retro Desktop, you now have Machine</li>
+          <li>Saving a book or changing a cover photo holds up the window for about half as long in a large collection, and scrolling back over covers already seen no longer stalls</li>
+          <li>Opening a large collection shows a Loading page straight away, where before the window did not appear until every cover was ready</li>
+          <li>Collections are not upgraded, so they still open in 0.1.12</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.12" date="2026-11-30">
       <description>
         <p>A security fix for reading HEIC photos, and a fix for importing the app's own exports.</p>
