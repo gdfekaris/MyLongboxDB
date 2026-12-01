@@ -108,9 +108,9 @@ modules:
       - for size in 16 32 48 64 128 256 512; do install -Dm644
         data/icons/hicolor/${size}x${size}/apps/io.github.gdfekaris.MyLongboxDB.png
         -t /app/share/icons/hicolor/${size}x${size}/apps/ || exit 1; done
-      # Typefaces for the Deco Pulp and Retro Desktop styles, with their
-      # licences. Installed files all carry the same timestamp, so
-      # fontconfig would keep trusting a cache of an older font folder.
+      # Typefaces for the Deco Pulp style, with their licences. Installed
+      # files all carry the same timestamp, so fontconfig would keep
+      # trusting a cache of an older font folder.
       # The folder is named after its fonts' checksum and named in the
       # app's own fontconfig file, so every change is a folder fontconfig
       # has not seen and scans afresh.
