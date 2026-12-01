@@ -127,18 +127,25 @@ actionbar label, tooltip, statuspage .title, toast, banner {
 /* Silk-screened labels: capitals, and evenly spaced where the label
  * has room to be. Keys are left unspaced: a key's label is cut short
  * to the room it would need without the spacing. */
-button, toggle-group > toggle, .heading, list.navigation-sidebar > row,
-columnview > header, statuspage .title {
+button, toggle-group > toggle, preferencesgroup .heading,
+list.navigation-sidebar > row, columnview > header, statuspage .title {
   text-transform: uppercase;
 }
-.heading, list.navigation-sidebar > row, statuspage .title {
+preferencesgroup .heading, list.navigation-sidebar > row, statuspage .title {
   letter-spacing: 0.08em;
 }
-button, toggle-group > toggle, list.navigation-sidebar > row {
+button, toggle-group > toggle {
   font-size: 0.9em;
 }
+/* The sidebar's longest name must fit its width with the desktop's
+ * text enlarged, so its rows are set a little smaller and closer. */
+list.navigation-sidebar > row {
+  font-size: 0.84em;
+  letter-spacing: 0.02em;
+}
 /* What is lit glows, in the dark. */
-.heading, statuspage .title, .title-1, list.navigation-sidebar > row:selected,
+preferencesgroup .heading, statuspage .title, .title-1,
+list.navigation-sidebar > row:selected,
 actionbar > revealer > box > box > label {
   text-shadow: var(--glow);
 }
@@ -225,6 +232,7 @@ button.destructive-action:hover, button.destructive-action:active {
 }
 button:disabled, button:disabled label {
   --key-line: var(--trace);
+  --key-face: transparent;
   color: var(--trace-lit);
 }
 toggle-group {
@@ -394,6 +402,7 @@ gridview .warning {
 }
 gridview > child {
   background-color: transparent;
+  border-radius: 0;
 }
 gridview > child:hover, gridview > child:selected {
   background-image:
@@ -543,6 +552,15 @@ statuspage {
 statuspage .title {
   color: var(--signal);
 }
+/* Key caps in the list of shortcuts are keys too. */
+.keycap {
+  background-color: var(--well);
+  color: var(--signal);
+  border: 1px solid var(--trace-lit);
+  border-radius: 0;
+  box-shadow: none;
+  font-family: "Adwaita Mono", "Noto Sans Mono", "DejaVu Sans Mono", monospace;
+}
 
 /* Check boxes fill with the signal; switches are slide switches with
  * a square knob that lights. */
@@ -640,7 +658,8 @@ scale > trough > slider {
 }
 
 label:disabled {
-  color: var(--trace-lit);
+  color: var(--dim);
+  opacity: 0.7;
 }
 .dim-label {
   color: var(--dim);
