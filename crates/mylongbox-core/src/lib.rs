@@ -70,6 +70,9 @@ mod snapshot;
 mod store;
 mod stored;
 mod values;
+mod values_file;
+#[cfg(test)]
+mod values_file_tests;
 
 pub use browse::{CopyRow, Need, Shelf, ShelfEntry, ShelfList};
 pub use bulk::BulkChange;
@@ -117,3 +120,6 @@ pub use shelves::{MAX_SHELF_NAME, SavedShelf};
 pub use snapshot::{CopyJob, CopyTarget};
 pub use store::{CollectionInfo, CollectionStore, MAX_NAME, SafetyCopy};
 pub use values::ValueEntry;
+pub use values_file::{
+    MAX_VALUE_SOURCE, ValueOutcome, ValueRowReport, ValuesFile, ValuesReport, ValuesRun,
+};

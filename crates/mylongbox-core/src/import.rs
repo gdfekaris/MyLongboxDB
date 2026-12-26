@@ -29,7 +29,7 @@ use crate::money::{Amount, Currency};
 use crate::photos::CoverPhoto;
 
 /// The largest CSV file read.
-const MAX_CSV_BYTES: u64 = 100 * 1024 * 1024;
+pub(crate) const MAX_CSV_BYTES: u64 = 100 * 1024 * 1024;
 /// The largest photo read from an archive; decoding sets its own limits.
 const MAX_PHOTO_BYTES: u64 = 50 * 1024 * 1024;
 
@@ -221,6 +221,14 @@ impl ImportSource {
 
     pub fn is_empty(&self) -> bool {
         self.rows.is_empty()
+    }
+
+    /// Every row with its line in the file.
+    pub(crate) fn lined_rows(&self) -> impl Iterator<Item = (usize, &[String])> {
+        self.lines
+            .iter()
+            .copied()
+            .zip(self.rows.iter().map(Vec::as_slice))
     }
 
     /// The first `n` rows, for a preview.
@@ -433,7 +441,7 @@ struct Planned {
 /// A cell as it was before export guarded it against being read as a
 /// formula. Only a `'` before what export guards is taken off, so text
 /// from elsewhere that starts with one, such as `'Til Death`, is kept.
-fn unguarded(cell: &str) -> &str {
+pub(crate) fn unguarded(cell: &str) -> &str {
     match cell.strip_prefix('\'') {
         Some(rest) if rest.starts_with(crate::export::FORMULA_STARTS) => rest.trim(),
         _ => cell,
@@ -1498,6 +1506,6 @@ fn volume_list(volumes: &[u32]) -> String {
 
 /// Whether a database error is about the row's data, such as a value a
 /// check refuses, rather than the file or disk failing.
-fn is_constraint(e: &rusqlite::Error) -> bool {
+pub(crate) fn is_constraint(e: &rusqlite::Error) -> bool {
     e.sqlite_error_code() == Some(rusqlite::ErrorCode::ConstraintViolation)
 }
