@@ -5,7 +5,7 @@ comic books, magazines, and collected editions. Everything, including
 cover photos, lives in one local SQLite file, and the app never touches
 the network.
 
-**Status:** 0.1.13 is the latest release. It is not on Flathub yet;
+**Status:** 0.1.14 is the latest release. It is not on Flathub yet;
 install it from the Releases page as described below.
 
 ## Installing
@@ -14,8 +14,8 @@ Each release on the repository's Releases page has a Flatpak bundle and
 its SHA-256 checksum. Check the download, then install it:
 
 ```sh
-sha256sum -c MyLongboxDB-0.1.13.flatpak.sha256
-flatpak install --user MyLongboxDB-0.1.13.flatpak
+sha256sum -c MyLongboxDB-0.1.14.flatpak.sha256
+flatpak install --user MyLongboxDB-0.1.14.flatpak
 ```
 
 From 0.1.5 on, GitHub also keeps a signed statement, made by the
@@ -23,7 +23,7 @@ repository's CI, that each bundle was built from the tagged source.
 With the GitHub CLI installed, check it with:
 
 ```sh
-gh attestation verify MyLongboxDB-0.1.13.flatpak --repo gdfekaris/MyLongboxDB
+gh attestation verify MyLongboxDB-0.1.14.flatpak --repo gdfekaris/MyLongboxDB
 ```
 
 A newer release installs over an older one the same way. A collection
@@ -165,6 +165,11 @@ its authors:
   re-encoding as any other. Every row is added through the same checks
   as the add form, in one transaction that is undone if the import is
   cancelled. Verify with `cargo test -p mylongbox-core import`.
+  A file of values (Update Values from a File) is read under the same
+  size limit and never run or unpacked: each row can only add one dated
+  value to a book the collection already has, and a row that names no
+  such book, or cannot be read, is reported and left out. Verify with
+  `cargo test -p mylongbox-core values_file`.
 
 - **No network or file access from the sandbox.** The Flatpak manifest
   grants exactly `--socket=wayland`, `--socket=fallback-x11`,
@@ -176,7 +181,8 @@ its authors:
   elsewhere are reached only through the system file chooser: importing
   copies a collection in after checking it, and Export a Copy, the way
   to back up, checks the copy in full before writing it out.
-  Safety copies, made before imports, upgrades, merges, changes to
+  Safety copies, made before imports, updates of values from a file,
+  upgrades, merges, changes to
   several books at once, removing unused names, and deleting from
   Trash, stay in `collections/safety/` beside your collections, one per
   collection; a
