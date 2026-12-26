@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 12:34-0800\n"
+"POT-Creation-Date: 2026-12-26 09:58-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -39,96 +39,96 @@ msgstr ""
 msgid "Source code: {address}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:102 data/ui/window.blp:109
+#: crates/mylongbox-app/src/app.rs:103 data/ui/window.blp:109
 #: data/ui/window.blp:114 data/ui/window.blp:141
 msgid "Everything"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:104
+#: crates/mylongbox-app/src/app.rs:105
 msgid "Nothing Here Yet"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:105
+#: crates/mylongbox-app/src/app.rs:106
 msgid "Comics, magazines, and collected editions you add will appear here."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:109
+#: crates/mylongbox-app/src/app.rs:110
 #: crates/mylongbox-app/src/stats_page.rs:274
 msgid "Comics"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:111
+#: crates/mylongbox-app/src/app.rs:112
 msgid "No Comics"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:112
+#: crates/mylongbox-app/src/app.rs:113
 msgid "Comics you add will appear here."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:116
+#: crates/mylongbox-app/src/app.rs:117
 #: crates/mylongbox-app/src/stats_page.rs:275
 msgid "Magazines"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:118
+#: crates/mylongbox-app/src/app.rs:119
 msgid "No Magazines"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:119
+#: crates/mylongbox-app/src/app.rs:120
 msgid "Magazines you add will appear here."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:123
+#: crates/mylongbox-app/src/app.rs:124
 #: crates/mylongbox-app/src/stats_page.rs:276
 msgid "Collected Editions"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:125
+#: crates/mylongbox-app/src/app.rs:126
 msgid "No Collected Editions"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:126
+#: crates/mylongbox-app/src/app.rs:127
 msgid "Trades, omnibuses, and other books you add will appear here."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:132
+#: crates/mylongbox-app/src/app.rs:133
 #: crates/mylongbox-app/src/stats_page.rs:383
 msgid "Key Issues"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:134
+#: crates/mylongbox-app/src/app.rs:135
 msgid "No Key Issues"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:135
+#: crates/mylongbox-app/src/app.rs:136
 msgid "Issues you mark as key will appear here."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:139
+#: crates/mylongbox-app/src/app.rs:140
 msgid "Graded Books"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:141
+#: crates/mylongbox-app/src/app.rs:142
 msgid "No Graded Books"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:142
+#: crates/mylongbox-app/src/app.rs:143
 msgid "Books graded by CGC, CBCS, or PGX appear here."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:146
+#: crates/mylongbox-app/src/app.rs:147
 msgid "Signed Books"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:148
+#: crates/mylongbox-app/src/app.rs:149
 msgid "No Signed Books"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:149
+#: crates/mylongbox-app/src/app.rs:150
 msgid "Books you record a signature on appear here."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:155 crates/mylongbox-app/src/books.rs:466
+#: crates/mylongbox-app/src/app.rs:156 crates/mylongbox-app/src/books.rs:466
 #: crates/mylongbox-app/src/filter_fields.rs:60
 #: crates/mylongbox-app/src/filter_fields.rs:373
 #: crates/mylongbox-app/src/form.rs:242
@@ -136,207 +136,219 @@ msgstr ""
 msgid "Series"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:157
+#: crates/mylongbox-app/src/app.rs:158
 msgid "No Series"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:158
+#: crates/mylongbox-app/src/app.rs:159
 msgid "Series appear here as you add books."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:162
+#: crates/mylongbox-app/src/app.rs:163
 #: crates/mylongbox-app/src/stats_page.rs:281
 msgid "Publishers"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:164
+#: crates/mylongbox-app/src/app.rs:165
 msgid "No Publishers"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:165
+#: crates/mylongbox-app/src/app.rs:166
 msgid "Publishers appear here as you add them to series."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:169
+#: crates/mylongbox-app/src/app.rs:170
 #: crates/mylongbox-app/src/stats_page.rs:282
 msgid "Creators"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:171
+#: crates/mylongbox-app/src/app.rs:172
 msgid "No Creators"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:172
+#: crates/mylongbox-app/src/app.rs:173
 msgid "Writers, artists, and editors appear here as you credit them."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:176
+#: crates/mylongbox-app/src/app.rs:177
 #: crates/mylongbox-app/src/filter_fields.rs:67
 #: crates/mylongbox-app/src/issue_page.rs:509
 msgid "Characters"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:178
+#: crates/mylongbox-app/src/app.rs:179
 msgid "No Characters"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:179
+#: crates/mylongbox-app/src/app.rs:180
 msgid "Characters appear here as you add them to issues."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:183
+#: crates/mylongbox-app/src/app.rs:184
 #: crates/mylongbox-app/src/filter_fields.rs:70
 #: crates/mylongbox-app/src/issue_page.rs:510
 msgid "Teams"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:185
+#: crates/mylongbox-app/src/app.rs:186
 msgid "No Teams"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:186
+#: crates/mylongbox-app/src/app.rs:187
 msgid "Teams appear here as you add them to issues."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:190
+#: crates/mylongbox-app/src/app.rs:191
 #: crates/mylongbox-app/src/filter_fields.rs:71
 #: crates/mylongbox-app/src/issue_page.rs:511
 msgid "Story Arcs"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:192
+#: crates/mylongbox-app/src/app.rs:193
 msgid "No Story Arcs"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:193
+#: crates/mylongbox-app/src/app.rs:194
 msgid "Story arcs appear here as you add them to issues."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:197
+#: crates/mylongbox-app/src/app.rs:198
 msgid "Storage Locations"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:199
+#: crates/mylongbox-app/src/app.rs:200
 msgid "No Storage Locations"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:200
+#: crates/mylongbox-app/src/app.rs:201
 msgid "Boxes appear here as you file books in them."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:206
+#: crates/mylongbox-app/src/app.rs:207
 msgid "Collection Stats"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:211
+#: crates/mylongbox-app/src/app.rs:212
 msgid "Gaps"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:216
+#: crates/mylongbox-app/src/app.rs:217
 msgid "Duplicates"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:218
+#: crates/mylongbox-app/src/app.rs:219
 msgid "No Duplicates"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:219
+#: crates/mylongbox-app/src/app.rs:220
 msgid "Editions you own more than one copy of appear here."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:223
+#: crates/mylongbox-app/src/app.rs:224
 msgid "Needs Attention"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:225
+#: crates/mylongbox-app/src/app.rs:226
 msgid "Nothing Needs Attention"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:227
+#: crates/mylongbox-app/src/app.rs:228
 msgid ""
 "Books missing a front cover photo, a grade, a storage box, or a value appear "
 "here."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:233
+#: crates/mylongbox-app/src/app.rs:234
 msgid "Trash"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:849
+#: crates/mylongbox-app/src/app.rs:862
 #, rust-format
 msgid "Collections cannot be stored: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:879
+#: crates/mylongbox-app/src/app.rs:892
 msgid "Importing…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:893 crates/mylongbox-app/src/app.rs:908
-#: crates/mylongbox-app/src/app.rs:942 crates/mylongbox-app/src/app.rs:983
-#: crates/mylongbox-app/src/app.rs:2263 crates/mylongbox-app/src/app.rs:3406
+#: crates/mylongbox-app/src/app.rs:906 crates/mylongbox-app/src/app.rs:921
+#: crates/mylongbox-app/src/app.rs:955 crates/mylongbox-app/src/app.rs:996
+#: crates/mylongbox-app/src/app.rs:1026 crates/mylongbox-app/src/app.rs:2327
+#: crates/mylongbox-app/src/app.rs:3472
 msgid "Open a collection first"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:898
+#: crates/mylongbox-app/src/app.rs:911
 #, rust-format
 msgid "Saved a checked copy ({size})"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:902
+#: crates/mylongbox-app/src/app.rs:915
 #, rust-format
 msgid "Could not save a copy: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:916
+#: crates/mylongbox-app/src/app.rs:929
 msgid "No books are shown to export"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:965
+#: crates/mylongbox-app/src/app.rs:978
 #, rust-format
 msgid "Exported {count} book with its photos"
 msgid_plural "Exported {count} books with their photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:971
+#: crates/mylongbox-app/src/app.rs:984
 #, rust-format
 msgid "Exported {count} book"
 msgid_plural "Exported {count} books"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:977
+#: crates/mylongbox-app/src/app.rs:990
 #, rust-format
 msgid "Could not export: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:986
+#: crates/mylongbox-app/src/app.rs:999 crates/mylongbox-app/src/app.rs:1029
 msgid "Reading the file…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1002
+#: crates/mylongbox-app/src/app.rs:1015
 msgid "No books were added"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1004
+#: crates/mylongbox-app/src/app.rs:1017
 #, rust-format
 msgid "Imported {count} book"
 msgid_plural "Imported {count} books"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:1013
+#: crates/mylongbox-app/src/app.rs:1045
+msgid "No values were added"
+msgstr ""
+
+#: crates/mylongbox-app/src/app.rs:1047
+#, rust-format
+msgid "Added {count} value"
+msgid_plural "Added {count} values"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/mylongbox-app/src/app.rs:1056
 msgid "No damage found"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1017
+#: crates/mylongbox-app/src/app.rs:1060
 msgid ""
 "Open a backup or the safety copy to get back to a sound copy. What was "
 "found:\n"
 "\n"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1026 crates/mylongbox-app/src/form.rs:1248
+#: crates/mylongbox-app/src/app.rs:1069 crates/mylongbox-app/src/form.rs:1248
 #: crates/mylongbox-app/src/gaps_page.rs:39
 #, rust-format
 msgid "and {count} more"
@@ -344,266 +356,267 @@ msgid_plural "and {count} more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:1032
+#: crates/mylongbox-app/src/app.rs:1075
 msgid "The Collection Is Damaged"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1034 crates/mylongbox-app/src/app.rs:4155
+#: crates/mylongbox-app/src/app.rs:1077 crates/mylongbox-app/src/app.rs:4249
 #: crates/mylongbox-app/src/import_dialog.rs:340
 #: crates/mylongbox-app/src/prompt.rs:171
+#: crates/mylongbox-app/src/values_dialog.rs:146
 msgid "_Close"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1038
+#: crates/mylongbox-app/src/app.rs:1081
 #, rust-format
 msgid "Could not check: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1088
+#: crates/mylongbox-app/src/app.rs:1131
 #, rust-format
 msgid "Opened the safety copy as “{name}”"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1093
+#: crates/mylongbox-app/src/app.rs:1136
 #, rust-format
 msgid "Could not open the safety copy: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1158
+#: crates/mylongbox-app/src/app.rs:1201
 msgid "Open or add a book first, then add the issue after it"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1173
+#: crates/mylongbox-app/src/app.rs:1216
 msgid "Value added"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1176
+#: crates/mylongbox-app/src/app.rs:1219
 #, rust-format
 msgid "Could not add the value: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1186
+#: crates/mylongbox-app/src/app.rs:1229
 msgid "Value deleted"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1196
+#: crates/mylongbox-app/src/app.rs:1239
 #, rust-format
 msgid "Could not delete the value: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1203 crates/mylongbox-app/src/app.rs:1225
+#: crates/mylongbox-app/src/app.rs:1246 crates/mylongbox-app/src/app.rs:1268
 msgid "Opening the photo…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1219 crates/mylongbox-app/src/app.rs:2137
+#: crates/mylongbox-app/src/app.rs:1262 crates/mylongbox-app/src/app.rs:2180
 #, rust-format
 msgid "Could not open the photo: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1243
+#: crates/mylongbox-app/src/app.rs:1286
 msgid "Saving the photo…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1265
+#: crates/mylongbox-app/src/app.rs:1308
 #, rust-format
 msgid "Could not remove the photo: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1276
+#: crates/mylongbox-app/src/app.rs:1319
 msgid "Front and back swapped"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1279
+#: crates/mylongbox-app/src/app.rs:1322
 #, rust-format
 msgid "Could not swap the photos: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1317
+#: crates/mylongbox-app/src/app.rs:1360
 #, rust-format
 msgid "Added “{name}” to the sidebar"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1347
+#: crates/mylongbox-app/src/app.rs:1390
 msgid "Remove Shelf?"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1349
+#: crates/mylongbox-app/src/app.rs:1392
 #, rust-format
 msgid ""
 "“{name}” is removed from the sidebar. The books it shows stay in the "
 "collection."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1353 crates/mylongbox-app/src/app.rs:1880
+#: crates/mylongbox-app/src/app.rs:1396 crates/mylongbox-app/src/app.rs:1923
 msgid "_Remove"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1427
+#: crates/mylongbox-app/src/app.rs:1470
 #, rust-format
 msgid "Could not save the preferences: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1462
+#: crates/mylongbox-app/src/app.rs:1505
 msgid "Rename Collection"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1464
+#: crates/mylongbox-app/src/app.rs:1507
 msgid "Only the name changes; everything in the collection stays."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1466 crates/mylongbox-app/src/app.rs:1624
-#: crates/mylongbox-app/src/app.rs:1761
+#: crates/mylongbox-app/src/app.rs:1509 crates/mylongbox-app/src/app.rs:1667
+#: crates/mylongbox-app/src/app.rs:1804
 #: crates/mylongbox-app/src/filter_fields.rs:336
 #: crates/mylongbox-app/src/filter_fields.rs:339
 #: crates/mylongbox-app/src/series_dialog.rs:298
 msgid "Name"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1468 crates/mylongbox-app/src/app.rs:1626
-#: crates/mylongbox-app/src/app.rs:3250
+#: crates/mylongbox-app/src/app.rs:1511 crates/mylongbox-app/src/app.rs:1669
+#: crates/mylongbox-app/src/app.rs:3316
 msgid "_Rename"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1492
+#: crates/mylongbox-app/src/app.rs:1535
 #, rust-format
 msgid "Renamed to “{name}”"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1501 crates/mylongbox-app/src/app.rs:1640
+#: crates/mylongbox-app/src/app.rs:1544 crates/mylongbox-app/src/app.rs:1683
 #, rust-format
 msgid "Could not rename: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1511
+#: crates/mylongbox-app/src/app.rs:1554
 msgid "Delete Collection?"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1513
+#: crates/mylongbox-app/src/app.rs:1556
 #, rust-format
 msgid ""
 "“{name}” and everything in it will be deleted for good. Export a copy first "
 "if you may want it back."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1517 crates/mylongbox-app/src/app.rs:1744
+#: crates/mylongbox-app/src/app.rs:1560 crates/mylongbox-app/src/app.rs:1787
 msgid "_Delete"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1528
+#: crates/mylongbox-app/src/app.rs:1571
 #, rust-format
 msgid "Deleted “{name}”"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1532 crates/mylongbox-app/src/app.rs:1924
-#: crates/mylongbox-app/src/app.rs:2038
+#: crates/mylongbox-app/src/app.rs:1575 crates/mylongbox-app/src/app.rs:1967
+#: crates/mylongbox-app/src/app.rs:2081
 #, rust-format
 msgid "Could not delete: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1608 crates/mylongbox-app/src/app.rs:2999
+#: crates/mylongbox-app/src/app.rs:1651 crates/mylongbox-app/src/app.rs:3064
 msgid "Saved"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1611
+#: crates/mylongbox-app/src/app.rs:1654
 #, rust-format
 msgid "Could not save: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1622 crates/mylongbox-app/src/prefs.rs:313
+#: crates/mylongbox-app/src/app.rs:1665 crates/mylongbox-app/src/prefs.rs:313
 msgid "Rename"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1623
+#: crates/mylongbox-app/src/app.rs:1666
 msgid "The new name shows everywhere this one is used."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1658 crates/mylongbox-app/src/app.rs:1664
+#: crates/mylongbox-app/src/app.rs:1701 crates/mylongbox-app/src/app.rs:1707
 msgid "The collection is closed"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1685
+#: crates/mylongbox-app/src/app.rs:1728
 #, rust-format
 msgid ""
 "Everything listed under “{name}” moves to the entry you choose. Its name is "
 "kept as an alternate name where the list has them."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1691 crates/mylongbox-app/src/app.rs:1693
+#: crates/mylongbox-app/src/app.rs:1734 crates/mylongbox-app/src/app.rs:1736
 msgid "Merge Into"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1695
+#: crates/mylongbox-app/src/app.rs:1738
 msgid "_Merge"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1707
+#: crates/mylongbox-app/src/app.rs:1750
 msgid "before merging"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1726
+#: crates/mylongbox-app/src/app.rs:1769
 #, rust-format
 msgid "Could not merge: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1734
+#: crates/mylongbox-app/src/app.rs:1777
 #, rust-format
 msgid "“{name}” and every book in it move to Trash."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1738
+#: crates/mylongbox-app/src/app.rs:1781
 #, rust-format
 msgid ""
 "“{name}” will be deleted. A name still in use cannot be deleted; merge it "
 "into another instead."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1743
+#: crates/mylongbox-app/src/app.rs:1786
 msgid "_Move to Trash"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1746
+#: crates/mylongbox-app/src/app.rs:1789
 msgid "Delete?"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1760
+#: crates/mylongbox-app/src/app.rs:1803
 msgid "It is listed before any book uses it."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1763 crates/mylongbox-app/src/app.rs:3231
-#: crates/mylongbox-app/src/app.rs:4114 crates/mylongbox-app/src/prefs.rs:660
+#: crates/mylongbox-app/src/app.rs:1806 crates/mylongbox-app/src/app.rs:3297
+#: crates/mylongbox-app/src/app.rs:4208 crates/mylongbox-app/src/prefs.rs:660
 #: crates/mylongbox-app/src/series_dialog.rs:424
 msgid "_Add"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1777 crates/mylongbox-app/src/app.rs:1808
+#: crates/mylongbox-app/src/app.rs:1820 crates/mylongbox-app/src/app.rs:1851
 #, rust-format
 msgid "Added “{name}”"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1782 crates/mylongbox-app/src/app.rs:1813
+#: crates/mylongbox-app/src/app.rs:1825 crates/mylongbox-app/src/app.rs:1856
 #, rust-format
 msgid "Could not add: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1829
+#: crates/mylongbox-app/src/app.rs:1872
 msgid "Every name here is in use"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1841
+#: crates/mylongbox-app/src/app.rs:1884
 #, rust-format
 msgid "{names}, and {count} more"
 msgid_plural "{names}, and {count} more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:1852
+#: crates/mylongbox-app/src/app.rs:1895
 #, rust-format
 msgid "Remove {count} Unused Name?"
 msgid_plural "Remove {count} Unused Names?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:1859
+#: crates/mylongbox-app/src/app.rs:1902
 #, rust-format
 msgid ""
 "You have no copy of any issue in it: {names}. Its issues are removed with "
@@ -614,7 +627,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:1868
+#: crates/mylongbox-app/src/app.rs:1911
 #, rust-format
 msgid ""
 "No book you own uses it: {names}. It is also taken off any book in Trash."
@@ -624,331 +637,336 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:1886
+#: crates/mylongbox-app/src/app.rs:1929
 msgid "before removing unused names"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1895
+#: crates/mylongbox-app/src/app.rs:1938
 #, rust-format
 msgid "Removed {count} name"
 msgid_plural "Removed {count} names"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:1902
+#: crates/mylongbox-app/src/app.rs:1945
 #, rust-format
 msgid "Could not remove: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1916 crates/mylongbox-app/src/app.rs:2774
+#: crates/mylongbox-app/src/app.rs:1959 crates/mylongbox-app/src/app.rs:2839
 msgid "Moved to Trash"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1920
+#: crates/mylongbox-app/src/app.rs:1963
 msgid "Deleted"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1956
+#: crates/mylongbox-app/src/app.rs:1999
 msgid "before changing several books at once"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:1967
+#: crates/mylongbox-app/src/app.rs:2010
 #, rust-format
 msgid "Changed {count} copy"
 msgid_plural "Changed {count} copies"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:1974 crates/mylongbox-app/src/app.rs:2295
+#: crates/mylongbox-app/src/app.rs:2017 crates/mylongbox-app/src/app.rs:2359
 #, rust-format
 msgid "Nothing was changed: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2010
+#: crates/mylongbox-app/src/app.rs:2053
 msgid "Restored"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2013
+#: crates/mylongbox-app/src/app.rs:2056
 #, rust-format
 msgid "Could not restore: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2019
+#: crates/mylongbox-app/src/app.rs:2062
 msgid "Delete Forever?"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2021
+#: crates/mylongbox-app/src/app.rs:2064
 #, rust-format
 msgid "“{name}” and everything in it will be deleted. This cannot be undone."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2025
+#: crates/mylongbox-app/src/app.rs:2068
 msgid "_Delete Forever"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2030
+#: crates/mylongbox-app/src/app.rs:2073
 msgid "before deleting from Trash"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2044
+#: crates/mylongbox-app/src/app.rs:2087
 msgid "Empty Trash?"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2045
+#: crates/mylongbox-app/src/app.rs:2088
 msgid "Everything in Trash will be deleted. This cannot be undone."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2046
+#: crates/mylongbox-app/src/app.rs:2089
 #: crates/mylongbox-app/src/trash_page.rs:29
 msgid "_Empty Trash"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2051
+#: crates/mylongbox-app/src/app.rs:2094
 msgid "before emptying Trash"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2059
+#: crates/mylongbox-app/src/app.rs:2102
 #, rust-format
 msgid "Could not empty Trash: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2100
+#: crates/mylongbox-app/src/app.rs:2143
 msgid "The photo was not added, as another collection is open now"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2112
+#: crates/mylongbox-app/src/app.rs:2155
 msgid "Edit Front Cover"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2113
+#: crates/mylongbox-app/src/app.rs:2156
 msgid "Edit Back Cover"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2114
+#: crates/mylongbox-app/src/app.rs:2157
 msgid "Edit Signature Photo"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2163 crates/mylongbox-app/src/app.rs:2747
+#: crates/mylongbox-app/src/app.rs:2206 crates/mylongbox-app/src/app.rs:2812
 #, rust-format
 msgid "Could not save the photo: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2170
+#: crates/mylongbox-app/src/app.rs:2213
 #, rust-format
 msgid "Could not add the photo: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2174
+#: crates/mylongbox-app/src/app.rs:2217
 #, rust-format
 msgid "Imported “{name}”"
 msgstr ""
 
 #. Translators: opens this collection in the window.
 #. Translators: opens the safety copy as a collection.
-#: crates/mylongbox-app/src/app.rs:2180 crates/mylongbox-app/src/prefs.rs:306
+#: crates/mylongbox-app/src/app.rs:2223 crates/mylongbox-app/src/prefs.rs:306
 #: crates/mylongbox-app/src/prefs.rs:440
 msgid "_Open"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2190
+#: crates/mylongbox-app/src/app.rs:2233
 msgid "Could Not Import the Collection"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2217
+#: crates/mylongbox-app/src/app.rs:2244
+msgid "before importing books"
+msgstr ""
+
+#: crates/mylongbox-app/src/app.rs:2260 crates/mylongbox-app/src/app.rs:2281
 msgid "Could Not Read the File"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2237
+#: crates/mylongbox-app/src/app.rs:2273
+msgid "before updating values"
+msgstr ""
+
+#: crates/mylongbox-app/src/app.rs:2301
 msgid "Still Working"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2239
+#: crates/mylongbox-app/src/app.rs:2303
 msgid ""
 "quit once the work under way has finished, so that no file is left half "
 "written"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2253
+#: crates/mylongbox-app/src/app.rs:2317
 msgid "Wait for the work under way to finish"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2288 crates/mylongbox-app/src/app.rs:2329
+#: crates/mylongbox-app/src/app.rs:2352 crates/mylongbox-app/src/app.rs:2395
 msgid "Keeping a Safety Copy"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2324
+#: crates/mylongbox-app/src/app.rs:2390
+#: crates/mylongbox-app/src/values_dialog.rs:295
 msgid "the collection is no longer open"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2327
+#: crates/mylongbox-app/src/app.rs:2393
 msgid "other work is under way"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2330
-msgid "before importing books"
-msgstr ""
-
-#: crates/mylongbox-app/src/app.rs:2352
+#: crates/mylongbox-app/src/app.rs:2417
 msgid "Exporting"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2356
+#: crates/mylongbox-app/src/app.rs:2421
 msgid "Writing the export…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2379
+#: crates/mylongbox-app/src/app.rs:2444
 msgid "Exporting a Copy"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2383
+#: crates/mylongbox-app/src/app.rs:2448
 msgid "Checking the copy…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2404
+#: crates/mylongbox-app/src/app.rs:2469
 msgid "Checking for Damage"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2408
+#: crates/mylongbox-app/src/app.rs:2473
 msgid "Reading every part of the collection…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2431
+#: crates/mylongbox-app/src/app.rs:2496
 msgid "Compacting"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2438
+#: crates/mylongbox-app/src/app.rs:2503
 msgid "Compacting the copy…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2458 crates/mylongbox-app/src/app.rs:2493
+#: crates/mylongbox-app/src/app.rs:2523 crates/mylongbox-app/src/app.rs:2558
 #, rust-format
 msgid "Could not compact: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2470
+#: crates/mylongbox-app/src/app.rs:2535
 #, rust-format
 msgid "Already compact at {size}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2487
+#: crates/mylongbox-app/src/app.rs:2552
 #, rust-format
 msgid "Compacted from {before} to {after}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2564
+#: crates/mylongbox-app/src/app.rs:2629
 msgid "Add an exchange rate to show every amount in US dollars"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2566
+#: crates/mylongbox-app/src/app.rs:2631
 msgid "Add an exchange rate to show every amount in gold"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2568
+#: crates/mylongbox-app/src/app.rs:2633
 msgid "Add an exchange rate to show every amount in bitcoin"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2574
+#: crates/mylongbox-app/src/app.rs:2639
 #, rust-format
 msgid "Your newest exchange rate is {days} day old"
 msgid_plural "Your newest exchange rate is {days} days old"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:2684
+#: crates/mylongbox-app/src/app.rs:2749
 msgid "no collection is open"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2779
+#: crates/mylongbox-app/src/app.rs:2844
 #, rust-format
 msgid "Could not move to Trash: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2887
+#: crates/mylongbox-app/src/app.rs:2952
 msgid "Add Next Volume"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2889
+#: crates/mylongbox-app/src/app.rs:2954
 msgid "Add Next Issue"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2890
+#: crates/mylongbox-app/src/app.rs:2955
 msgid "Add Another Copy"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:2891
+#: crates/mylongbox-app/src/app.rs:2956
 msgid "Add Variant"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3030
+#: crates/mylongbox-app/src/app.rs:3095
 #, rust-format
 msgid "Could not open “{name}”: {reason}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3099
+#: crates/mylongbox-app/src/app.rs:3165
 msgid "Could Not Read the Collection"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3106 crates/mylongbox-app/src/app.rs:3449
+#: crates/mylongbox-app/src/app.rs:3172 crates/mylongbox-app/src/app.rs:3515
 msgid "Search Results"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3157
+#: crates/mylongbox-app/src/app.rs:3223
 msgid "No Books Found"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3159
+#: crates/mylongbox-app/src/app.rs:3225
 msgid ""
 "Try other words, or fewer filters. Search looks at series, issue numbers, "
 "titles, publishers, people, characters, teams, story arcs, tags, boxes, and "
 "notes."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3191
+#: crates/mylongbox-app/src/app.rs:3257
 msgid "_Update Shelf"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3192
+#: crates/mylongbox-app/src/app.rs:3258
 msgid "Keep These Filters for the Shelf Being Changed"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3197
+#: crates/mylongbox-app/src/app.rs:3263
 #: crates/mylongbox-app/src/filter_panel.rs:151
 msgid "Add to _Sidebar…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3198
+#: crates/mylongbox-app/src/app.rs:3264
 #: crates/mylongbox-app/src/filter_panel.rs:153
 msgid "Keep These Filters as a Shelf in the Sidebar"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3214
+#: crates/mylongbox-app/src/app.rs:3280
 msgid "Shelf updated"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3224
+#: crates/mylongbox-app/src/app.rs:3290
 msgid "Add to Sidebar"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3226
+#: crates/mylongbox-app/src/app.rs:3292
 msgid ""
 "The shelf shows every book these filters find, and keeps up as the "
 "collection changes."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3229 crates/mylongbox-app/src/app.rs:3248
+#: crates/mylongbox-app/src/app.rs:3295 crates/mylongbox-app/src/app.rs:3314
 msgid "Shelf Name"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3246
+#: crates/mylongbox-app/src/app.rs:3312
 msgid "Rename Shelf"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3363
+#: crates/mylongbox-app/src/app.rs:3429
 #: crates/mylongbox-app/src/customize.rs:60
 msgid "My Shelves"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3440 crates/mylongbox-app/src/books.rs:632
+#: crates/mylongbox-app/src/app.rs:3506 crates/mylongbox-app/src/books.rs:632
 #: crates/mylongbox-app/src/format.rs:71
 #: crates/mylongbox-app/src/import_dialog.rs:780
 #: crates/mylongbox-app/src/stats_page.rs:258
@@ -958,199 +976,199 @@ msgid_plural "{count} books"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:3447
+#: crates/mylongbox-app/src/app.rs:3513
 #, rust-format
 msgid "Changing “{name}”"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3510
+#: crates/mylongbox-app/src/app.rs:3576
 msgid "This Shelf Cannot Be Read"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3512
+#: crates/mylongbox-app/src/app.rs:3578
 msgid ""
 "A newer version of MyLongboxDB saved its filters. Update the app to use it, "
 "or remove it."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3522
+#: crates/mylongbox-app/src/app.rs:3588
 msgid "No books match this shelf’s filters yet."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3529
+#: crates/mylongbox-app/src/app.rs:3595
 #, rust-format
 msgid ""
 "Its filters mention {names}, which the collection no longer lists. Edit the "
 "shelf’s filters to change them."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3535
+#: crates/mylongbox-app/src/app.rs:3601
 msgid "No Books on This Shelf"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3544
+#: crates/mylongbox-app/src/app.rs:3610
 msgid "No Books Here"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3545
+#: crates/mylongbox-app/src/app.rs:3611
 msgid "You don’t own any of these books."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3564
+#: crates/mylongbox-app/src/app.rs:3630
 msgid "Trash Is Empty"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3565
+#: crates/mylongbox-app/src/app.rs:3631
 msgid "Anything moved to Trash waits here until you empty it."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3600
+#: crates/mylongbox-app/src/app.rs:3666
 msgid "Nothing to Count Yet"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3601
+#: crates/mylongbox-app/src/app.rs:3667
 msgid "Figures about your collection appear here as you add books."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3701
+#: crates/mylongbox-app/src/app.rs:3767
 msgid "New _Comic Series…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3702
+#: crates/mylongbox-app/src/app.rs:3768
 msgid "New _Magazine…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3704
+#: crates/mylongbox-app/src/app.rs:3770
 msgid "New Co_llected Edition Series…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3717
+#: crates/mylongbox-app/src/app.rs:3783
 msgid "_New Publisher…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3718
+#: crates/mylongbox-app/src/app.rs:3784
 msgid "_New Creator…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3719
+#: crates/mylongbox-app/src/app.rs:3785
 msgid "_New Character…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3720
+#: crates/mylongbox-app/src/app.rs:3786
 msgid "_New Team…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3721
+#: crates/mylongbox-app/src/app.rs:3787
 msgid "_New Story Arc…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3722
+#: crates/mylongbox-app/src/app.rs:3788
 msgid "_New Storage Location…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3728
+#: crates/mylongbox-app/src/app.rs:3794
 msgid "_Remove Unused…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3736
+#: crates/mylongbox-app/src/app.rs:3802
 #: crates/mylongbox-app/src/series_dialog.rs:422
 msgid "New Series"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3737
+#: crates/mylongbox-app/src/app.rs:3803
 msgid "New Publisher"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3738
+#: crates/mylongbox-app/src/app.rs:3804
 msgid "New Creator"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3739
+#: crates/mylongbox-app/src/app.rs:3805
 msgid "New Character"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3740
+#: crates/mylongbox-app/src/app.rs:3806
 msgid "New Team"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3741
+#: crates/mylongbox-app/src/app.rs:3807
 msgid "New Story Arc"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3742
+#: crates/mylongbox-app/src/app.rs:3808
 msgid "New Storage Location"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3750 crates/mylongbox-app/src/app.rs:3766
+#: crates/mylongbox-app/src/app.rs:3816 crates/mylongbox-app/src/app.rs:3832
 msgid "Merged"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3754
+#: crates/mylongbox-app/src/app.rs:3820
 #, rust-format
 msgid "{count} issue moved"
 msgid_plural "{count} issues moved"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:3760
+#: crates/mylongbox-app/src/app.rs:3826
 #, rust-format
 msgid "{count} issue combined"
 msgid_plural "{count} issues combined"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/mylongbox-app/src/app.rs:3767
+#: crates/mylongbox-app/src/app.rs:3833
 #, rust-format
 msgid "Merged: {moved}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3768
+#: crates/mylongbox-app/src/app.rs:3834
 #, rust-format
 msgid "Merged: {combined}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3772
+#: crates/mylongbox-app/src/app.rs:3838
 #, rust-format
 msgid "Merged: {moved}, {combined}"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3794 crates/mylongbox-app/src/books.rs:561
+#: crates/mylongbox-app/src/app.rs:3860 crates/mylongbox-app/src/books.rs:561
 #: data/ui/window.blp:347
 msgid "_Rename…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3797
+#: crates/mylongbox-app/src/app.rs:3863
 msgid "_Edit Filters"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3800
+#: crates/mylongbox-app/src/app.rs:3866
 msgid "Re_move…"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3814
+#: crates/mylongbox-app/src/app.rs:3880
 msgid "Shelf Menu"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3820
+#: crates/mylongbox-app/src/app.rs:3886
 #, rust-format
 msgid "Menu of “{name}”"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3832
+#: crates/mylongbox-app/src/app.rs:3898
 msgid "My Comics"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3836
+#: crates/mylongbox-app/src/app.rs:3902
 msgid "New Collection"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3838
+#: crates/mylongbox-app/src/app.rs:3904
 msgid ""
 "Choose a name. You can keep several collections and switch between them."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3846 crates/mylongbox-app/src/app.rs:4114
-#: crates/mylongbox-app/src/app.rs:4175
+#: crates/mylongbox-app/src/app.rs:3912 crates/mylongbox-app/src/app.rs:4208
+#: crates/mylongbox-app/src/app.rs:4269
 #: crates/mylongbox-app/src/bulk_dialog.rs:166
 #: crates/mylongbox-app/src/form.rs:558
 #: crates/mylongbox-app/src/import_dialog.rs:480
@@ -1159,170 +1177,176 @@ msgstr ""
 #: crates/mylongbox-app/src/photo_editor.rs:565
 #: crates/mylongbox-app/src/prefs.rs:660 crates/mylongbox-app/src/prompt.rs:48
 #: crates/mylongbox-app/src/series_dialog.rs:434
+#: crates/mylongbox-app/src/values_dialog.rs:399
 msgid "_Cancel"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3847
+#: crates/mylongbox-app/src/app.rs:3913
 msgid "C_reate"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3886
+#: crates/mylongbox-app/src/app.rs:3952
 msgid "Front cover added"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3887
+#: crates/mylongbox-app/src/app.rs:3953
 msgid "Front cover saved"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3888
+#: crates/mylongbox-app/src/app.rs:3954
 msgid "Front cover removed"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3889
+#: crates/mylongbox-app/src/app.rs:3955
 msgid "Front cover put back"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3890
+#: crates/mylongbox-app/src/app.rs:3956
 msgid "Back cover added"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3891
+#: crates/mylongbox-app/src/app.rs:3957
 msgid "Back cover saved"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3892
+#: crates/mylongbox-app/src/app.rs:3958
 msgid "Back cover removed"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3893
+#: crates/mylongbox-app/src/app.rs:3959
 msgid "Back cover put back"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3894
+#: crates/mylongbox-app/src/app.rs:3960
 msgid "Signature photo added"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3895
+#: crates/mylongbox-app/src/app.rs:3961
 msgid "Signature photo saved"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3896
+#: crates/mylongbox-app/src/app.rs:3962
 msgid "Signature photo removed"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3897
+#: crates/mylongbox-app/src/app.rs:3963
 msgid "Signature photo put back"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3905
+#: crates/mylongbox-app/src/app.rs:3971
 msgid "Photos"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3922
+#: crates/mylongbox-app/src/app.rs:3988
 msgid "Choose a Front Cover Photo"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3923
+#: crates/mylongbox-app/src/app.rs:3989
 msgid "Choose a Back Cover Photo"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3924
+#: crates/mylongbox-app/src/app.rs:3990
 msgid "Choose a Photo of the Signature"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3942
+#: crates/mylongbox-app/src/app.rs:4008
 msgid "MyLongboxDB collections"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3945
+#: crates/mylongbox-app/src/app.rs:4011
 msgid "All files"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3956
+#: crates/mylongbox-app/src/app.rs:4022
 msgid "CSV files and full exports"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3966
+#: crates/mylongbox-app/src/app.rs:4032
 #: crates/mylongbox-app/src/import_dialog.rs:901
 msgid "Import Books"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:3983
-msgid "Import Collection File"
-msgstr ""
-
-#: crates/mylongbox-app/src/app.rs:4000
-msgid "Zip archives"
-msgstr ""
-
-#: crates/mylongbox-app/src/app.rs:4006
-msgid "Full Export with Photos"
-msgstr ""
-
-#: crates/mylongbox-app/src/app.rs:4029
+#: crates/mylongbox-app/src/app.rs:4050 crates/mylongbox-app/src/app.rs:4123
 msgid "CSV files"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4035
+#: crates/mylongbox-app/src/app.rs:4060
+#: crates/mylongbox-app/src/values_dialog.rs:414
+msgid "Update Values from a File"
+msgstr ""
+
+#: crates/mylongbox-app/src/app.rs:4077
+msgid "Import Collection File"
+msgstr ""
+
+#: crates/mylongbox-app/src/app.rs:4094
+msgid "Zip archives"
+msgstr ""
+
+#: crates/mylongbox-app/src/app.rs:4100
+msgid "Full Export with Photos"
+msgstr ""
+
+#: crates/mylongbox-app/src/app.rs:4129
 msgid "Export as CSV"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4052
+#: crates/mylongbox-app/src/app.rs:4146
 msgid "Export a Copy"
 msgstr ""
 
 #. Translators: how much a copy is worth.
-#: crates/mylongbox-app/src/app.rs:4071 crates/mylongbox-app/src/books.rs:479
+#: crates/mylongbox-app/src/app.rs:4165 crates/mylongbox-app/src/books.rs:479
 #: crates/mylongbox-app/src/stats_page.rs:287
 msgid "Value"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4072
+#: crates/mylongbox-app/src/app.rs:4166
 #: crates/mylongbox-app/src/bulk_dialog.rs:121
 #: crates/mylongbox-app/src/form.rs:1517 crates/mylongbox-app/src/prefs.rs:22
 msgid "Bitcoin"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4072
+#: crates/mylongbox-app/src/app.rs:4166
 #: crates/mylongbox-app/src/bulk_dialog.rs:121
 #: crates/mylongbox-app/src/form.rs:1517
 msgid "Gold (oz)"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4072
+#: crates/mylongbox-app/src/app.rs:4166
 msgid "USD"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4077 crates/mylongbox-app/src/prefs.rs:618
+#: crates/mylongbox-app/src/app.rs:4171 crates/mylongbox-app/src/prefs.rs:618
 msgid "Date (YYYY-MM-DD)"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4081
+#: crates/mylongbox-app/src/app.rs:4175
 msgid "Source (e.g. GoCollect, eBay sold)"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4107
+#: crates/mylongbox-app/src/app.rs:4201
 #: crates/mylongbox-app/src/issue_page.rs:1022
 msgid "Add Value"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4108
+#: crates/mylongbox-app/src/app.rs:4202
 msgid "What this copy was worth, and when."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4189
+#: crates/mylongbox-app/src/app.rs:4283
 msgid "Discard Changes?"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4191
+#: crates/mylongbox-app/src/app.rs:4285
 msgid "The changes made in this form have not been saved."
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4197
+#: crates/mylongbox-app/src/app.rs:4291
 msgid "_Keep Editing"
 msgstr ""
 
-#: crates/mylongbox-app/src/app.rs:4198
+#: crates/mylongbox-app/src/app.rs:4292
 msgid "_Discard"
 msgstr ""
 
@@ -2815,6 +2839,7 @@ msgstr ""
 
 #: crates/mylongbox-app/src/import_dialog.rs:209
 #: crates/mylongbox-app/src/import_dialog.rs:241
+#: crates/mylongbox-app/src/values_dialog.rs:47
 #, rust-format
 msgid "Line {line}: {book}"
 msgstr ""
@@ -2946,11 +2971,13 @@ msgid "Choose what each column holds. Columns left out are not imported."
 msgstr ""
 
 #: crates/mylongbox-app/src/import_dialog.rs:530
+#: crates/mylongbox-app/src/values_dialog.rs:210
 #, rust-format
 msgid "Checking row {done} of {total}…"
 msgstr ""
 
 #: crates/mylongbox-app/src/import_dialog.rs:531
+#: crates/mylongbox-app/src/values_dialog.rs:208
 #, rust-format
 msgid "Adding row {done} of {total}…"
 msgstr ""
@@ -2977,10 +3004,12 @@ msgid "The file has no books"
 msgstr ""
 
 #: crates/mylongbox-app/src/import_dialog.rs:576
+#: crates/mylongbox-app/src/values_dialog.rs:244
 msgid "Show Each Row"
 msgstr ""
 
 #: crates/mylongbox-app/src/import_dialog.rs:591
+#: crates/mylongbox-app/src/values_dialog.rs:259
 #, rust-format
 msgid "And {count} more"
 msgid_plural "And {count} more"
@@ -3031,6 +3060,7 @@ msgid "(no heading)"
 msgstr ""
 
 #: crates/mylongbox-app/src/import_dialog.rs:870
+#: crates/mylongbox-app/src/values_dialog.rs:383
 msgid ""
 "Nothing is saved until the end, so cancelling leaves the collection as it "
 "was."
@@ -4031,6 +4061,81 @@ msgstr ""
 msgid "Delete Forever"
 msgstr ""
 
+#: crates/mylongbox-app/src/values_dialog.rs:61
+#, rust-format
+msgid "{count} value to add"
+msgid_plural "{count} values to add"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:73
+#, rust-format
+msgid "{count} value already recorded, so left out"
+msgid_plural "{count} values already recorded, so left out"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:85
+#, rust-format
+msgid "{count} row with no value"
+msgid_plural "{count} rows with no value"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:95
+msgid "No book in this collection has this Copy ID"
+msgstr ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:101
+#, rust-format
+msgid "{count} row for a book not in this collection"
+msgid_plural "{count} rows for books not in this collection"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:110
+msgid "Restore it from Trash to give it a value"
+msgstr ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:116
+#, rust-format
+msgid "{count} row for a book in Trash"
+msgid_plural "{count} rows for books in Trash"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:132
+#, rust-format
+msgid "{count} row that cannot be used"
+msgid_plural "{count} rows that cannot be used"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:184
+msgid "_Add Values"
+msgstr ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:188
+#, rust-format
+msgid "_Add {count} Value"
+msgid_plural "_Add {count} Values"
+msgstr[0] ""
+msgstr[1] ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:226
+msgid ""
+"Each row adds a value to the history of the book its Copy ID names. Values a "
+"book already has are kept."
+msgstr ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:235
+msgid "The file has no rows"
+msgstr ""
+
+#: crates/mylongbox-app/src/values_dialog.rs:286
+msgid "No Values Were Added"
+msgstr ""
+
 #: crates/mylongbox-app/src/viewer.rs:101
 msgid "Front cover photo"
 msgstr ""
@@ -4190,29 +4295,33 @@ msgid "Import _Books from CSV…"
 msgstr ""
 
 #: data/ui/window.blp:461
-msgid "Export Collection as _CSV…"
+msgid "Update _Values from a File…"
 msgstr ""
 
 #: data/ui/window.blp:466
-msgid "Export _Shown Books as CSV…"
+msgid "Export Collection as _CSV…"
 msgstr ""
 
 #: data/ui/window.blp:471
+msgid "Export _Shown Books as CSV…"
+msgstr ""
+
+#: data/ui/window.blp:476
 msgid "_Full Export with Photos…"
 msgstr ""
 
-#: data/ui/window.blp:478
+#: data/ui/window.blp:483
 msgid "_Preferences"
 msgstr ""
 
-#: data/ui/window.blp:483
+#: data/ui/window.blp:488
 msgid "Customize _Sidebar…"
 msgstr ""
 
-#: data/ui/window.blp:488
+#: data/ui/window.blp:493
 msgid "_Keyboard Shortcuts"
 msgstr ""
 
-#: data/ui/window.blp:493
+#: data/ui/window.blp:498
 msgid "_About MyLongboxDB"
 msgstr ""
