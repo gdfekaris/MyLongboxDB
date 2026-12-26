@@ -8,7 +8,7 @@ use mylongbox_core::{
     Amount, BulkChange, Category, CollectionInfo, CollectionStore, CopyId, CopyRow, CoverPhoto,
     Currency, Database, Date, EditionId, FilterSet, ImportSource, IssueId, Prefill, SavedShelf,
     SavedShelfId, SeriesFields, SeriesId, SeriesMerge, Shelf, ShelfEntry, ShelfList, Side, TrashId,
-    ValueEntry,
+    ValueEntry, ValuesFile,
 };
 use mylongbox_media::Edit;
 use relm4::typed_view::column::TypedColumnView;
@@ -26,7 +26,8 @@ use crate::sorting::SortBy;
 use crate::window::MainWindow;
 use crate::{
     about, bulk_dialog, covers, customize, format, gaps_page, import_dialog, photo_editor, prefs,
-    prompt, series_dialog, shortcuts, sorting, stats_page, style, trash_page, viewer, work,
+    prompt, series_dialog, shortcuts, sorting, stats_page, style, trash_page, values_dialog,
+    viewer, work,
 };
 
 /// What a sidebar section shows.
@@ -342,6 +343,10 @@ pub enum AppMsg {
     BooksFilePicked(PathBuf),
     /// The import wizard added this many books.
     BooksImported(usize),
+    UpdateValues,
+    ValuesFilePicked(PathBuf),
+    /// This many values were added from a file.
+    ValuesUpdated(usize),
     /// Check the open collection for damage.
     CheckDamage,
     CheckDone(Result<Vec<String>, String>),
@@ -495,6 +500,13 @@ pub enum CommandMsg {
         name: String,
         source: Result<Box<ImportSource>, String>,
     },
+    /// A file to add values from, read for the collection opened as
+    /// number `opened`.
+    ValuesFileRead {
+        opened: u64,
+        name: String,
+        file: Result<Box<ValuesFile>, String>,
+    },
     /// A photo file read and ready for the editor, for the collection
     /// opened as number `opened`.
     PhotoLoaded {
@@ -542,6 +554,7 @@ impl Component for App {
         add_action(&root, "export-csv", &sender, || AppMsg::ExportCsv(false));
         add_action(&root, "export-zip", &sender, || AppMsg::ExportZip);
         add_action(&root, "import-books", &sender, || AppMsg::ImportBooks);
+        add_action(&root, "update-values", &sender, || AppMsg::UpdateValues);
         add_action(&root, "export-shown-csv", &sender, || {
             AppMsg::ExportCsv(true)
         });
@@ -1003,6 +1016,36 @@ impl Component for App {
                     n => ngettext_f(
                         "Imported {count} book",
                         "Imported {count} books",
+                        n,
+                        &[("count", &format::grouped(&n.to_string()))],
+                    ),
+                });
+            }
+            AppMsg::UpdateValues => match &self.open {
+                Some(_) => pick_values_file(root, &sender),
+                None => root.toast(&gettext("Open a collection first")),
+            },
+            AppMsg::ValuesFilePicked(path) => {
+                root.toast_working(&gettext("Reading the file\u{2026}"));
+                let opened = self.opened;
+                let name = path
+                    .file_name()
+                    .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
+                sender.spawn_oneshot_command(move || CommandMsg::ValuesFileRead {
+                    opened,
+                    name,
+                    file: ValuesFile::open(&path)
+                        .map(Box::new)
+                        .map_err(|e| e.to_string()),
+                });
+            }
+            AppMsg::ValuesUpdated(added) => {
+                self.show(root);
+                root.toast(&match added {
+                    0 => gettext("No values were added"),
+                    n => ngettext_f(
+                        "Added {count} value",
+                        "Added {count} values",
                         n,
                         &[("count", &format::grouped(&n.to_string()))],
                     ),
@@ -2198,7 +2241,7 @@ impl Component for App {
                 root.end_working();
                 if let Some((_, db)) = &self.open {
                     let s = sender.clone();
-                    let keeper = self.import_keeper(root);
+                    let keeper = self.import_keeper(root, gettext("before importing books"));
                     import_dialog::open(
                         root,
                         &name,
@@ -2213,6 +2256,27 @@ impl Component for App {
             CommandMsg::BooksFileRead {
                 source: Err(why), ..
             } => {
+                root.end_working();
+                tell(root, &gettext("Could Not Read the File"), &why);
+            }
+            CommandMsg::ValuesFileRead { opened, .. } if opened != self.opened => {
+                root.end_working();
+            }
+            CommandMsg::ValuesFileRead {
+                name,
+                file: Ok(file),
+                ..
+            } => {
+                root.end_working();
+                if let Some((_, db)) = &self.open {
+                    let s = sender.clone();
+                    let keeper = self.import_keeper(root, gettext("before updating values"));
+                    values_dialog::open(root, &name, *file, db, keeper, move |n| {
+                        s.input(AppMsg::ValuesUpdated(n));
+                    });
+                }
+            }
+            CommandMsg::ValuesFileRead { file: Err(why), .. } => {
                 root.end_working();
                 tell(root, &gettext("Could Not Read the File"), &why);
             }
@@ -2299,9 +2363,10 @@ impl App {
         });
     }
 
-    /// What keeps a safety copy as an import starts, if the preferences
-    /// ask for one.
-    fn import_keeper(&self, root: &MainWindow) -> import_dialog::BeforeImport {
+    /// What keeps a safety copy as an import or an update from a file
+    /// starts, if the preferences ask for one; `reason` is kept with the
+    /// copy to say what it was made before.
+    fn import_keeper(&self, root: &MainWindow, reason: String) -> import_dialog::BeforeImport {
         let keeper = match (self.settings.safety_copies, self.store(), &self.open) {
             (true, Ok(store), Some((name, db))) => Some((
                 store.clone(),
@@ -2315,6 +2380,7 @@ impl App {
         let keeper = Rc::new(keeper);
         Box::new(move || {
             let keeper = keeper.clone();
+            let reason = reason.clone();
             Box::pin(async move {
                 let Some((store, name, db, busy, root)) = keeper.as_ref() else {
                     return Ok(());
@@ -2327,7 +2393,6 @@ impl App {
                     .ok_or_else(|| gettext("other work is under way"))?;
                 let progress =
                     work::Progress::start(root, &gettext("Keeping a Safety Copy"), false);
-                let reason = gettext("before importing books");
                 let kept = work::safety_copy(store, name, &db, &reason, &progress).await;
                 progress.finish();
                 kept
@@ -3065,6 +3130,7 @@ impl App {
             ("export-shown-csv", open && free),
             ("export-zip", open && free),
             ("import-books", open && free),
+            ("update-values", open && free),
             ("customize-sidebar", open && free),
             ("add-comic", open && free),
             ("add-magazine", open && free),
@@ -3974,6 +4040,34 @@ fn pick_books_file(root: &MainWindow, sender: &ComponentSender<App>) {
             && let Some(path) = file.path()
         {
             sender.input(AppMsg::BooksFilePicked(path));
+        }
+    });
+}
+
+/// Asks for a file of values, through the file chooser.
+fn pick_values_file(root: &MainWindow, sender: &ComponentSender<App>) {
+    let values = gtk::FileFilter::new();
+    values.set_name(Some(&gettext("CSV files")));
+    for suffix in ["csv", "tsv", "txt"] {
+        values.add_suffix(suffix);
+    }
+    for mime in ["text/csv", "text/tab-separated-values"] {
+        values.add_mime_type(mime);
+    }
+    let filters = gio::ListStore::new::<gtk::FileFilter>();
+    filters.append(&values);
+    let dialog = gtk::FileDialog::builder()
+        .title(gettext("Update Values from a File"))
+        .modal(true)
+        .filters(&filters)
+        .default_filter(&values)
+        .build();
+    let sender = sender.clone();
+    dialog.open(Some(root), None::<&gio::Cancellable>, move |result| {
+        if let Ok(file) = result
+            && let Some(path) = file.path()
+        {
+            sender.input(AppMsg::ValuesFilePicked(path));
         }
     });
 }

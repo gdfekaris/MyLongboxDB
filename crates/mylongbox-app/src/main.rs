@@ -28,6 +28,7 @@ mod sorting;
 mod stats_page;
 mod style;
 mod trash_page;
+mod values_dialog;
 mod viewer;
 mod window;
 mod work;
